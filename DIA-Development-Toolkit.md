@@ -1,9 +1,5 @@
 Welcome to the DIA DevKit wiki! DIA Development Toolkit is a toolkit for testing the DIA ecosystem locally.
 
-## Overview
-
-![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
-
 ## Requirements
 
 > For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
@@ -55,6 +51,10 @@ http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kuber
 * **PostgreSQL Database**: localhost:5432
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
+
+## Overview
+
+![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
 
 ## Advanced Usage
 
