@@ -1,19 +1,5 @@
 Welcome to the DIA DevKit wiki! DIA Development Toolkit is a toolkit for testing the DIA ecosystem locally.
 
-- [Requirements](#requirements)
-- [Getting Started](#getting-started)
-  - [Endpoints](#endpoints)
-- [Advanced Usage](#advanced-usage)
-  - [Stop and delete minikube](#stop-and-delete-minikube)
-  - [Forward ports to localhost](#forward-ports-to-localhost)
-- [Structure](#structure)
-- [Guides](#guides)
-  - [Add an exchange scraper](#add-an-exchange-scraper)
-  - [Add an foreign scraper](#add-an-foreign-scraper)
-  - [Add an liquidity scraper](#add-an-liquidity-scraper)
-
----
-
 ## Requirements
 
 > For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
