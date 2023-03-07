@@ -128,7 +128,7 @@ File structure:
 
 Overview diagram:
 
-![cluster_diagram](diagram.png)
+![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
 
 ## Guides
 
