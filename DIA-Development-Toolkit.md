@@ -90,43 +90,7 @@ InfluxDB Datastore:
 kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 ```
 
-## Structure
-
-File structure:
-
-```
-.
-├── build                                    Folder that holds all the custom container's definitions
-│   ├── Dockerfile-assetCollectionService
-│   ├── Dockerfile-blockchainservice
-│   ├── Dockerfile-filtersBlockService
-│   ├── Dockerfile-genericCollector
-│   ├── Dockerfile-pairDiscoveryService
-│   ├── Dockerfile-restServer
-│   └── Dockerfile-tradesBlockService
-├── deployments
-│   ├── config                               Config files needed for initialize cluster containers
-│   │   ├── influxdb2.conf
-│   │   ├── influxdb.conf
-│   │   ├── pginit.sql
-│   │   ├── postgresql.conf
-│   │   └── redis.conf
-│   ├── k8s-yaml                             Deployment configs
-│   │   ├── exchangescraper-*.yaml
-│   │   ├── filtersblockservice.yaml
-│   │   ├── influx.yaml
-│   │   ├── kafka.yaml
-│   │   ├── postgres.yaml
-│   │   ├── redis.yaml
-│   │   ├── restserver.yaml
-│   │   └── tradesblockservice.yaml
-│   ├── init.sh                              Script for initialize local cluster
-│   ├── start.sh                             Script for start containers
-│   └── stop.sh                              Script for stop containers
-└── minikube.log                             Cluster log
-```
-
-Overview diagram:
+## Overview
 
 ![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
 
