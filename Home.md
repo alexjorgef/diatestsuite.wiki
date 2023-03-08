@@ -70,27 +70,17 @@ minikube delete --all --purge
 
 ### Forward ports to localhost
 
-REST Server:
-
 ```shell
+# REST Server
 kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
-```
 
-PostgreSQL Database:
-
-```shell
+# PostgreSQL Database
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
-```
 
-Redis Cache:
-
-```shell
+# Redis Cache
 kubectl port-forward diadata-clusterdev-db-redis 6379:6379
-```
 
-InfluxDB Datastore:
-
-```shell
+# InfluxDB Datastore
 kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 ```
 
