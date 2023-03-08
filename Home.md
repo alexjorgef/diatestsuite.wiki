@@ -86,4 +86,4 @@ kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 
 ## Guides
 
-* [Add an](../Add-an-exchange-scraper)
+* [Add an](../wiki/Add-an-exchange-scraper)
