@@ -80,12 +80,14 @@ kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
 
-## Overview
-
-![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
-
 ## Guides
 
 * [Add an exchange scraper](../wiki/Add-an-exchange-scraper)
 * [Add an foreign scraper](../wiki/Add-an-foreign-scraper)
 * [Add an liquidity scraper](../wiki/Add-an-liquidity-scraper)
+
+---
+
+## Overview
+
+![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
