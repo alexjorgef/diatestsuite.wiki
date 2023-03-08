@@ -25,6 +25,14 @@ Start the cluster's containers:
 ./deployments/start.sh
 ```
 
+## Overview
+
+![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
+
+## Advanced Usage
+
+> For more information about minikube CLI commands, check the handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
+
 You can stop the cluster's containers with:
 
 ```shell
@@ -43,24 +51,7 @@ After the dashboard service is ready, you can visit the web interface on your fa
 http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 ```
 
-### Endpoints
-
-> The routes are only available after you [forward service's ports](#forward-ports-to-localhost) to your host machine.
-
-* **REST Server**: localhost:8081
-* **PostgreSQL Database**: localhost:5432
-* **Redis Cache**: localhost:6379
-* **InfluxDB Datastore**: localhost:8086
-
-## Overview
-
-![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
-
-## Advanced Usage
-
-> For more information about minikube CLI commands, check the handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
-
-### Stop and delete minikube
+Stop and delete the entire cluster:
 
 > Be aware, this command delete all minikube nodes you have!
 
@@ -68,7 +59,7 @@ http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kuber
 minikube delete --all --purge
 ```
 
-### Forward ports to localhost
+Forward ports to localhost:
 
 ```shell
 # REST Server
@@ -83,6 +74,15 @@ kubectl port-forward diadata-clusterdev-db-redis 6379:6379
 # InfluxDB Datastore
 kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 ```
+
+### Endpoints
+
+> The routes are only available after you [forward service's ports](#forward-ports-to-localhost) to your host machine.
+
+* **REST Server**: localhost:8081
+* **PostgreSQL Database**: localhost:5432
+* **Redis Cache**: localhost:6379
+* **InfluxDB Datastore**: localhost:8086
 
 ## Guides
 
