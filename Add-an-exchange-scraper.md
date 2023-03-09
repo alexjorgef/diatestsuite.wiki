@@ -4,7 +4,7 @@ Before you begin writing a scraper, please check if the exchange offers integrat
 
 Assuming you want to scrape an exchange data source that provides trade information, create a new file in `pkg/dia/scraper/exchange-scrapers/`, called `MySourceScraper.go` for instance.
 
-Next, to allow us to call your scraper from our system, you should introduce a struct that implements the [*APIScraper*](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
+Next, to allow us to call your scraper from our system, you should introduce a struct that implements the [APIScraper](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
 
 ```go
 type APIScraper interface {
