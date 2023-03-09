@@ -42,7 +42,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 > For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
-## Steps to run a scraper locally
+## Steps to run the scraper locally
 
 1. Navigate to the root directory of the project.
 2. Run the initialization script to set up the local development cluster:
