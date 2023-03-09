@@ -1,5 +1,7 @@
 ## Add your own scraper
 
+> For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
+
 Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
 Assuming you want to scrape an exchange data source that provides trade information, create a new file called `MySourceScraper.go` in `pkg/dia/scraper/exchange-scrapers/` for instance.
@@ -39,8 +41,6 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 	}
 }
 ```
-
-> For a better understanding of how to set up a scraper, you can refer to the `KrakenScraper.go` file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
 ## Steps to run a scraper locally
 
