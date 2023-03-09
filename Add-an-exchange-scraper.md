@@ -169,13 +169,13 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 ## Steps to run a scraper locally
 
 1. Navigate to the root directory of the project.
-2. Initialize the local development cluster by running the initialization script:
+2. Run the initialization script to set up the local development cluster:
 
 ```sh
 ./deployments/init.sh
 ```
 
-3. Start the required services by running the start script. This will prepare Redis, PostgreSQL, and InfluxDB databases:
+3. Start the required services by running the start script, which will prepare the Redis, PostgreSQL, and InfluxDB databases:
 
 ```sh
 ./deployments/start.sh
