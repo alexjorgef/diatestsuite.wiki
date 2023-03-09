@@ -21,7 +21,7 @@ Next, to start building your scraper, you should write a function with signature
 
 In order to implement the *APIScraper* interface, it is necessary to include the `ScrapePair` method, which returns a *MySourcePairScraper* for a specific pair, so our main collection method can iterate over all possible trading pairs.
 
-Also, to ensure proper error handling and cleanup, it is recommended to include a method with the signature `Error()`, which returns an error as soon as the scraper's channel closes. Additionally, `Close()` and `cleanup()` methods should be included to handle the closing and shutting down of channels.
+Also, to ensure proper error handling and cleanup, it is recommended to include a method `Error()`, which returns an error as soon as the scraper's channel closes. Additionally, `Close()` and `cleanup()` methods should be included to handle the closing and shutting down of channels.
 
 Finally, in order to make the scraper visible to our system, it is necessary to add a reference to it in Config.go in the dia package, and to the switch statement in APIScraper.go in the scrapers package. This can be achieved by adding the following code:
 
