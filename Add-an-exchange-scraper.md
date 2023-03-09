@@ -99,7 +99,7 @@ kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
 
 For a better understanding of how to set up a scraper, you can refer to the `KrakenScraper.go` file, as it provides an example of an existing scraper and its overall structure and logic.
 
-Hooray, to test if the scraper is properly running, check the trades by typing this command on your machine:
+Hooray, to test if the scraper is properly running, check the trades by typing this command:
 
 ```
 USE dia
