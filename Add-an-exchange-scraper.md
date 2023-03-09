@@ -9,13 +9,8 @@ In order for us to be able to call your scraper from our system, you should intr
 ```go
 type APIScraper interface {
 	io.Closer
-	// ScrapePair returns a PairScraper that continuously scrapes trades for a
-	// single pair from this APIScraper
 	ScrapePair(pair dia.Pair) (PairScraper, error)
-	// FetchAvailablePairs returns a list with all available trade pairs (usually
-	// fetched from an exchange's API)
 	FetchAvailablePairs() (pairs []dia.Pair, err error)
-	// Channel returns a channel that can be used to receive trades
 	Channel() chan *dia.Trade
 }
 ```
