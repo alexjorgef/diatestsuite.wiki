@@ -101,7 +101,6 @@ kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
 
 Hooray, to test if the scraper is properly running, check the trades by typing this command:
 
-```
-USE dia
-SELECT * FROM assetQuotations WHERE time > now() - 4m
+```sh
+kubectl logs -f exchangescraper-mysource
 ```
