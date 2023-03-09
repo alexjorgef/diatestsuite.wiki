@@ -127,13 +127,11 @@ USE dia
 SELECT * FROM assetQuotations WHERE time > now() - 4m
 ```
 
----
-
 ## Add your own scraper
 
 Before you begin writing a scraper, please check whether the exchange under consideration offers integration through websockets. In this case please implement your scraper using the websocket instead of a RESTful API.
 
-Now, let's assume you want to scrape a data source that provides trade information. Create a new file in `exchange-scrapers/` and call it `MySourceScraper.go`. In order for us to be able to call your scraper from our system, you should introduce a `type MySourceScraper struct` that implements the `APIScraper` interface from the scrapers package:
+Now, let's assume you want to scrape a data source that provides trade information. Create a new file in `pkg/dia/scraper/exchange-scrapers/` and call it `MySourceScraper.go` for instance. In order for us to be able to call your scraper from our system, you should introduce a `type MySourceScraper struct` that implements the `APIScraper` interface from the *scrapers* package:
 
 ```go
 type APIScraper interface {
@@ -149,7 +147,11 @@ type APIScraper interface {
 }
 ```
 
-From the `MySourceScraper` type you derive a `MySourcePairScraper` type which restricts the scraper to a specific pair. Next, you should write a function with signature  `NewMySourceScraper(exchangeName string) *MySourceScraper` initializing a scraper. We suggest that this function calls a method `func (s *MySourceScraper) mainLoop()`  in a go routine, constantly receiving trade information through the trade channel of `MySourceScraper`  as long as the channel is open. The collection of new trading information inside the `mainLoop()` should be done by an update method with signature `func (s *MySourceScraper) Update()`.  Finally, in order to implement the interface `APIScraper` you should include `ScrapePair` returning a `MySourcePairScraper`  for a specific pair, so our main collection method can iterate over all possible trading pairs.
+From the `MySourceScraper` type you derive a `MySourcePairScraper` type which restricts the scraper to a specific pair.
+
+Next, you should write a function with signature  `NewMySourceScraper(exchangeName string) *MySourceScraper` initializing a scraper. We suggest that this function calls a method `func (s *MySourceScraper) mainLoop()`  in a go routine, constantly receiving trade information through the trade channel of `MySourceScraper`  as long as the channel is open. The collection of new trading information inside the `mainLoop()` should be done by an update method with signature `func (s *MySourceScraper) Update()`.
+
+Finally, in order to implement the interface `APIScraper` you should include `ScrapePair` returning a `MySourcePairScraper`  for a specific pair, so our main collection method can iterate over all possible trading pairs.
 
 Also, please take care of proper error handling and cleanup. More precisely, you should include a method `Error()` which returns an error as soon as the scraper's channel closes, and methods `Close()` and `cleanup()` handling the closing/shutting down of channels.
 
@@ -166,36 +168,59 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 ## Steps to run a scraper locally
 
-1. Navigate to the `deployments/local/exchange-scraper` directory of the project.
-2. Run the required services using `docker-compose up -d`, this will run and prepare Redis, PostgreSQL, and InfluxDB databases.
-3. Set the required environment variables using the following commands:
+1. Navigate to the root directory of the project.
+2. Initialize the local development cluster by running the initialization script:
 
 ```sh
-export USE_ENV=true
-export INFLUXURL=http://localhost:8086
-export INFLUXUSER=test
-export INFLUXPASSWORD=test
-export POSTGRES_USER=postgres
-export POSTGRES_PASSWORD=password
-export POSTGRES_HOST=localhost
-export POSTGRES_DB=postgres
-export REDISURL=localhost:6379
+./deployments/init.sh
 ```
 
-Or simple by sourcing the `local.env` inside the `deployments/local/exchange-scraper` directory.
+3. Start the required services by running the start script. This will prepare Redis, PostgreSQL, and InfluxDB databases:
 
-4. Execute `main.go` from `cmd/services/pairDiscoveryService` for fetching the available pairs and setting them in the Redis database.
-
-```text
-cd cmd/services/pairDiscoveryService
-go run main.go -exchange MySource -mode remoteFetch
+```sh
+./deployments/start.sh
 ```
 
-5. Finally, run the scraping executable flagged as follows:
+4. Set up a deployment for the new exchange scraper by creating a new `deployments/k8s-yaml/exchangescraper-mysource.yaml` file and using the following template:
 
-```text
-cd cmd/exchange-scrapers/collector
-go run collector.go -exchange MySource
+```yaml
+apiVersion: "v1"
+kind: Pod
+metadata:
+  name: "exchangescraper-mysource"
+spec:
+  containers:
+  - name: exchangescraper-mysource
+    image: dia-exchangescraper-collector:0.1
+    command: ["collector"]
+    args: ["-exchange=MySource", "-mode=current", "-pairsfile=true"]
+    env:
+    - name: USE_ENV
+      value: true
+    - name: POSTGRES_USER
+      value: diadata_psql_user
+    - name: POSTGRES_PASSWORD
+      value: diadata_psql_pass
+    - name: POSTGRES_DB
+      value: diadata_psql_db
+    - name: POSTGRES_HOST
+      value: clusterdev-db-postgres-service.default.svc.cluster.local
+    - name: INFLUXURL
+      value: http://clusterdev-db-influx-service.default.svc.cluster.local:8086
+    - name: INFLUXUSER
+      value: diadata_user
+    - name: INFLUXPASSWORD
+      value: diadata_pw
+    - name: REDISURL
+      value: clusterdev-db-redis-service.default.svc.cluster.local:6379
+    - name: KAFKAURL
+      value: clusterdev-db-kafka-service.default.svc.cluster.local:9094
 ```
 
-For an illustration you can have a look at the `KrakenScraper.go`.
+5. Deploy the definition you created in the previous step using *kubectl*:
+
+```shell
+kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
+```
+
+To get a better understanding of how to set up a scraper, you can refer to the `KrakenScraper.go` file, as it provides an example of an existing scraper and its overall structure and logic.
