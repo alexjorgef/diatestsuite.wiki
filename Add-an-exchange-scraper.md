@@ -99,6 +99,13 @@ kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
 
 To get a better understanding of how to set up a scraper, you can refer to the `KrakenScraper.go` file, as it provides an example of an existing scraper and its overall structure and logic.
 
+Hooray 🎉 To test if the scraper is properly running, check if the trades are being received correctly by using:
+
+```
+USE dia
+SELECT * FROM assetQuotations WHERE time > now() - 4m
+```
+
 ---
 
 
@@ -209,11 +216,4 @@ func (s *ExchangeScraper) isClosed() bool {}
 func (s *ExchangeScraper) close() {}
 func (s *ExchangeScraper) error() error {}
 func (s *ExchangeScraper) setError(err error) {}
-```
-
-Check the quotations by typing this using `influxdb` CLI:
-
-```
-USE dia
-SELECT * FROM assetQuotations WHERE time > now() - 4m
 ```
