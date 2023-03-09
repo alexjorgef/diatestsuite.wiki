@@ -40,7 +40,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 }
 ```
 
-For a better understanding of how to set up a scraper, you can refer to the `KrakenScraper.go` file, as it provides an example of an existing exchange scraper and its overall structure and logic.
+> For a better understanding of how to set up a scraper, you can refer to the `KrakenScraper.go` file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
 ## Steps to run a scraper locally
 
