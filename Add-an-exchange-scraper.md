@@ -19,7 +19,7 @@ The *MySourceScraper* type can be derived to create a *MySourcePairScraper* type
 
 Next, to start building your scraper, you should write a function with signature `NewMySourceScraper(exchangeName string) *MySourceScraper`. We suggest that this function calls a `mainLoop()` method in a go routine, constantly receiving trade information through the trade channel of *MySourceScraper* as long as the channel is open.
 
-In order to implement the *APIScraper* interface, it is necessary to include the ScrapePair method, which returns a *MySourcePairScraper* for a specific pair, so our main collection method can iterate over all possible trading pairs.
+In order to implement the *APIScraper* interface, it is necessary to include the `ScrapePair` method, which returns a *MySourcePairScraper* for a specific pair, so our main collection method can iterate over all possible trading pairs.
 
 Also, to ensure proper error handling and cleanup, it is recommended to include a method with the signature `Error()`, which returns an error as soon as the scraper's channel closes. Additionally, `Close()` and `cleanup()` methods should be included to handle the closing and shutting down of channels.
 
