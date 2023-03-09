@@ -129,7 +129,9 @@ SELECT * FROM assetQuotations WHERE time > now() - 4m
 
 ## Add your own scraper
 
-Before you begin writing a scraper, please check whether the exchange under consideration offers integration through websockets. In this case please implement your scraper using the websocket instead of a RESTful API.
+Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
+
+Assuming you want to scrape a data source that provides trade information, create a new file called `MySourceScraper.go` in `pkg/dia/scraper/exchange-scrapers/`. The file should implement the *APIScraper* interface from the *scrapers* package:
 
 Now, let's assume you want to scrape a data source that provides trade information. Create a new file in `pkg/dia/scraper/exchange-scrapers/` and call it `MySourceScraper.go` for instance. In order for us to be able to call your scraper from our system, you should introduce a `type MySourceScraper struct` that implements the `APIScraper` interface from the *scrapers* package:
 
