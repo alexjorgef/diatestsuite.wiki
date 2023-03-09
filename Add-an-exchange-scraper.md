@@ -6,7 +6,7 @@ Before you begin writing a scraper, please check if the exchange offers integrat
 
 Assuming you want to scrape an exchange data source that provides trade information, create a new file in `pkg/dia/scraper/exchange-scrapers/`, called `MySourceScraper.go` for instance.
 
-To allow us to call your scraper from our system, you should introduce a struct that implements the [*APIScraper*](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
+Next, to allow us to call your scraper from our system, you should introduce a struct that implements the [*APIScraper*](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
 
 ```go
 type APIScraper interface {
@@ -17,7 +17,7 @@ type APIScraper interface {
 }
 ```
 
-Next, to start building your scraper, you should write a function with signature `NewMySourceScraper(exchangeName string) *MySourceScraper`. We suggest that this function calls a `mainLoop()` method in a go routine, constantly receiving trade information through the trade channel of *MySourceScraper* as long as the channel is open.
+Start building your scraper by writing a function with the signature `NewMySourceScraper(exchangeName string) *MySourceScraper`. We suggest that this function calls a `mainLoop()` method in a go routine, constantly receiving trade information through the trade channel of *MySourceScraper* as long as the channel is open.
 
 In order to implement the interface, it is necessary to include the `ScrapePair` method, which returns a *MySourcePairScraper* for a specific pair, so our main collection method can iterate over all possible trading pairs. Note that *MySourcePairScraper* should respect and implement the [`PairScraper`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L103) interface
 
