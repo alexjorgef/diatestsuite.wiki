@@ -23,7 +23,17 @@ In order to implement the *APIScraper* interface, it is necessary to include the
 
 Also, to ensure proper error handling and cleanup, it is recommended to include a method `Error()`, which returns an error as soon as the scraper's channel closes. Additionally, `Close()` and `cleanup()` methods should be included to handle the closing and shutting down of channels.
 
-Finally, in order to make the scraper visible to our system, it is necessary to add a reference to it in `Config.go` in the *dia* package, and to the switch statement in `APIScraper.go` file. This can be achieved by adding the following code:
+Finally, in order to make the scraper visible to our system, it is necessary to add a reference to it in `Config.go` in the *dia* package, and to the switch statement in `APIScraper.go` file.
+
+Add the reference to your scraper at `Config.go` file:
+
+```go
+const (
+  MySourceExchangeExchange           = "MySourceExchange"
+)
+```
+
+And add the following switch statement in `APIScraper.go`:
 
 ```go
 func NewAPIScraper(exchange string, key string, secret string) APIScraper {
@@ -95,14 +105,6 @@ To get a better understanding of how to set up a scraper, you can refer to the `
 
 ---
 
-Add exchange at `pkg/dia/Config.go`:
-
-```go
-const (
-  MySourceExchangeExchange           = "MySourceExchange"
-  // ... and all other exchanges
-)
-```
 
 Add JSON object at `config/exchanges/exchanges.json`:
 
