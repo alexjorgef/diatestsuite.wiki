@@ -15,15 +15,15 @@ type APIScraper interface {
 }
 ```
 
-From the `MySourceScraper` type you derive a `MySourcePairScraper` type which restricts the scraper to a specific pair.
+The *MySourceScraper* type can be derived to create a *MySourcePairScraper* type that restricts the scraper to a specific pair, improving its functionality and efficiency.
 
-Next, you should write a function with signature  `NewMySourceScraper(exchangeName string) *MySourceScraper` initializing a scraper. We suggest that this function calls a method `func (s *MySourceScraper) mainLoop()`  in a go routine, constantly receiving trade information through the trade channel of `MySourceScraper`  as long as the channel is open. The collection of new trading information inside the `mainLoop()` should be done by an update method with signature `func (s *MySourceScraper) Update()`.
+Next, to start building your scraper, you should write a function with signature `NewMySourceScraper(exchangeName string) *MySourceScraper`. We suggest that this function calls a `mainLoop()` method in a go routine, constantly receiving trade information through the trade channel of *MySourceScraper* as long as the channel is open.
 
-Finally, in order to implement the interface `APIScraper` you should include `ScrapePair` returning a `MySourcePairScraper`  for a specific pair, so our main collection method can iterate over all possible trading pairs.
+In order to implement the *APIScraper* interface, it is necessary to include the *ScrapePair*, which returns a *MySourcePairScraper* for a specific pair, so our main collection method can iterate over all possible trading pairs.
 
-Also, please take care of proper error handling and cleanup. More precisely, you should include a method `Error()` which returns an error as soon as the scraper's channel closes, and methods `Close()` and `cleanup()` handling the closing/shutting down of channels.
+Also, to ensure proper error handling and cleanup, it is recommended to include a method with the signature `Error()`, which returns an error as soon as the scraper's channel closes. Additionally, `Close()` and `cleanup()` methods should be included to handle the closing and shutting down of channels.
 
-Furthermore, in order for our system to see your scraper, add a reference to it in `Config.go`  in the dia package, and to the switch statement in `APIScraper.go`  in the scrapers package:
+Finally, in order to make the scraper visible to our system, it is necessary to add a reference to it in Config.go in the dia package, and to the switch statement in APIScraper.go in the scrapers package. This can be achieved by adding the following code:
 
 ```go
 func NewAPIScraper(exchange string, key string, secret string) APIScraper {
