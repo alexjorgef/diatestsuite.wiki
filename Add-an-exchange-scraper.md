@@ -29,7 +29,7 @@ Add the reference to your scraper at `Config.go` file:
 
 ```go
 const (
-  MySourceExchangeExchange           = "MySourceExchange"
+  MySourceExchangeExchange = "MySourceExchange"
 )
 ```
 
