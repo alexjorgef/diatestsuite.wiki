@@ -95,10 +95,6 @@ To get a better understanding of how to set up a scraper, you can refer to the `
 
 ---
 
-> Reference: https://docs.diadata.org/contribute/tutorials/exchangescrapers
-
----
-
 Add exchange at `pkg/dia/Config.go`:
 
 ```go
