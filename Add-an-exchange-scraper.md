@@ -99,7 +99,7 @@ spec:
 kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
 ```
 
-Hooray, to test if the scraper is properly running, check scraper's log with this command:
+Hooray, to test if the scraper is properly running, check the logs with this command:
 
 ```sh
 kubectl logs -f exchangescraper-mysource
