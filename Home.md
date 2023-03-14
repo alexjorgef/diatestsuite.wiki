@@ -92,13 +92,13 @@ kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 
 | Category | Service | Description |
 |---|---|---|
-| Source | services/blockchainservice    | This will initialize the exchange and blockchain metadata |
-| Source         | assetCollectionService        | For decentralized exchange scrapers, this service will prepare the assets metadata |
-| Source         | services/pairDiscoveryService | For centralized exchange scrapers, this service will prepare pairs metadata |
-| Source         | exchange-scrapers/collector   | Exchange Collector |
-| Processing     | services/filtersBlockService  | Aggregate trades and make quotations |
-| Processing     | services/tradesBlockService   | Pre-processing trades |
-| Delivery       | http/restServer               | RESTful API Server |
+| Source     | services/blockchainservice    | This will initialize the exchange and blockchain metadata |
+| Source     | assetCollectionService        | For decentralized exchange scrapers, this service will prepare the assets metadata |
+| Source     | services/pairDiscoveryService | For centralized exchange scrapers, this service will prepare pairs metadata |
+| Source     | exchange-scrapers/collector   | Exchange Collector |
+| Processing | services/filtersBlockService  | Aggregate trades and make quotations |
+| Processing | services/tradesBlockService   | Pre-processing trades |
+| Delivery   | http/restServer               | RESTful API Server |
 
 ### Overview
 
