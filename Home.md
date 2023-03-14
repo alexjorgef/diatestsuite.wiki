@@ -92,11 +92,13 @@ kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 
 | Service | Description |
 |---|---|
-| assetCollectionService | An SDK for building applications on top of Pancakeswap |
-| [aptos-swap-sdk](/packages/aptos-swap-sdk)                    | Aptos version of Swap SDK |
-| [swap-sdk-core](/packages/swap-sdk-core)                      | Swap SDK Shared code |
-| [wagmi](/packages/wagmi)                                      | Extension for [wagmi](https://github.com/wagmi-dev/wagmi), including bsc chain and binance wallet connector            |
-| [awgmi](/packages/awgmi)                                      | connect to Aptos with similar wagmi React hooks. |
+| assetCollectionService        | An SDK for building applications on top of Pancakeswap |
+| exchange-scrapers/collector   | Extension for a |
+| http/restServer               | saa |
+| services/blockchainservice    | Aptos version of Swap SDK |
+| services/filtersBlockService  | Swap SDK Shared code |
+| services/tradesBlockService   | sdadsa |
+| services/pairDiscoveryService | connect to Aptos with similar wagmi React hooks. |
 
 Overview Diagram:
 
