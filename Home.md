@@ -69,6 +69,9 @@ kubectl port-forward diadata-clusterdev-db-redis 6379:6379
 
 # InfluxDB Datastore
 kubectl port-forward diadata-clusterdev-db-influx 8086:8086
+
+# Grafana Dashboard
+kubectl port-forward diadata-clusterdev-grafana 3000:3000
 ```
 
 ### Endpoints
@@ -79,6 +82,7 @@ kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 * **PostgreSQL Database**: localhost:5432
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
+* **Grafana Dashboard**: localhost:3000
 
 ## Guides
 
