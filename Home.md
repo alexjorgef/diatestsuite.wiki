@@ -61,6 +61,9 @@ Forward ports to localhost:
 # REST Server
 kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
 
+# GraphQL Server
+kubectl port-forward diadata-clusterdev-http-graphqlServer 1111:1111
+
 # PostgreSQL Database
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 
@@ -79,6 +82,7 @@ kubectl port-forward diadata-clusterdev-grafana 3000:3000
 > The routes are only available after you [forward service's ports](#forward-ports-to-localhost) to your host machine.
 
 * **REST Server**: localhost:8081
+* **GraphQL Server**: localhost:1111
 * **PostgreSQL Database**: localhost:5432
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
