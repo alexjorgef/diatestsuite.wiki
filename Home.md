@@ -62,7 +62,7 @@ Forward ports to localhost:
 kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
 
 # GraphQL Server
-kubectl port-forward diadata-clusterdev-http-graphqlServer 1111:1111
+kubectl port-forward diadata-clusterdev-http-graphqlserver 1111:1111
 
 # PostgreSQL Database
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
