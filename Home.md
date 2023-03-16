@@ -104,6 +104,7 @@ kubectl port-forward diadata-clusterdev-grafana 3000:3000
 | Processing | services/filtersBlockService  | Aggregate trades and make quotations |
 | Processing | services/tradesBlockService   | Pre-processing trades |
 | Delivery   | http/restServer               | RESTful API Server |
+| Delivery   | http/graphqlServer            | GraphQL Server |
 
 ### Overview
 
