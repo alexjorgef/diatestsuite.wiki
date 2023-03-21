@@ -75,6 +75,9 @@ kubectl port-forward diadata-clusterdev-db-influx 8086:8086
 
 # Grafana Dashboard
 kubectl port-forward diadata-clusterdev-grafana 3000:3000
+
+# Kafka GUI
+kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
 ### Endpoints
