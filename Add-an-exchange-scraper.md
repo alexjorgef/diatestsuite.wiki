@@ -2,7 +2,7 @@
 
 Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
-Assuming you want to scrape an exchange data source that provides trade information, create a new file in `pkg/dia/scraper/exchange-scrapers/`, called `MySourceScraper.go` for instance.
+To scrape data from an exchange data source, called "**MySource**" for instance, the first step is to create a new file in the directory `pkg/dia/scraper/exchange-scrapers/` with the filename `MySourceScraper.go`.
 
 Next, to allow us to call your scraper from our system, you should introduce a struct that implements the [APIScraper](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
 
