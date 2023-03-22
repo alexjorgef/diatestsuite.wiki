@@ -80,6 +80,8 @@ kubectl port-forward diadata-clusterdev-grafana 3000:3000
 kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
+> https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md
+
 ### Endpoints
 
 > The routes are only available after you [forward service's ports](#forward-ports-to-localhost) to your host machine.
