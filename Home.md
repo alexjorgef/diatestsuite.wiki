@@ -1,4 +1,4 @@
-Welcome to the DIA DevKit wiki! DIA Development Toolkit is a toolkit for testing the DIA ecosystem locally.
+Welcome to the DIA Development Suite wiki. DIA D is a toolkit for testing the DIA ecosystem locally.
 
 ---
 
