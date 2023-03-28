@@ -1,4 +1,4 @@
-A toolkit for testing the DIA ecosystem, locally
+A toolkit for testing DIA services locally
 
 * [Getting Started](../wiki/getting-started)
 * Guides
