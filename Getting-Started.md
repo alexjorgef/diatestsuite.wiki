@@ -100,22 +100,6 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 * [Add an foreign scraper](../wiki/Add-an-foreign-scraper)
 * [Add an liquidity scraper](../wiki/Add-an-liquidity-scraper)
 
-## Structure
-
-### Services
-
-| Category | Service | Description |
-|---|---|---|
-| Source     | services/blockchainservice    | This will initialize the exchange and blockchain metadata |
-| Source     | assetCollectionService        | For decentralized exchange scrapers, this service will prepare the assets metadata |
-| Source     | services/pairDiscoveryService | For centralized exchange scrapers, this service will prepare pairs metadata |
-| Source     | services/supplyService        | ... |
-| Source     | exchange-scrapers/collector   | Exchange Collector |
-| Processing | services/filtersBlockService  | Aggregate trades and make quotations |
-| Processing | services/tradesBlockService   | Pre-processing trades |
-| Delivery   | http/restServer               | RESTful API Server |
-| Delivery   | http/graphqlServer            | GraphQL Server |
-
-### Overview
+## Structure Overview
 
 ![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
