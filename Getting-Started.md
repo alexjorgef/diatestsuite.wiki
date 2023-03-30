@@ -1,4 +1,8 @@
 
+## Structure Overview
+
+![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
+
 ## Requirements
 
 > For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
@@ -99,7 +103,3 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 * [Add an exchange scraper](../wiki/Add-an-exchange-scraper)
 * [Add an foreign scraper](../wiki/Add-an-foreign-scraper)
 * [Add an liquidity scraper](../wiki/Add-an-liquidity-scraper)
-
-## Structure Overview
-
-![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
