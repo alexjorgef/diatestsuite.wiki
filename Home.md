@@ -1,5 +1,3 @@
-A toolkit for testing DIA services locally
-
 * [Getting Started](../wiki/getting-started)
 * Guides
   * [Add an exchange scraper](../wiki/add-an-exchange-scraper)
