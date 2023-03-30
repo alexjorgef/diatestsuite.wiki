@@ -1,27 +1,5 @@
 A toolkit for testing DIA services locally, the next documentation will explain the details of the environment.
 
-## Project
-
-### Overview
-
-![diagram](https://user-images.githubusercontent.com/3478673/223570541-a19b422b-9e1e-4e5d-8af1-350bc7bc5004.png)
-
-### Folder Structure
-
-```
-.
-├── build                                    Custom container's definitions
-├── deployments
-│   ├── config                               Config files needed for initialize cluster containers
-│   ├── k8s-yaml                             Deployment's definitions
-│   ├── helm
-│   │   └── dia                              Helmchart for development
-│   ├── init.sh                              Script for initialize local cluster
-│   ├── start.sh                             Script for start containers
-│   └── stop.sh                              Script for stop containers
-└── minikube.log                             Cluster log
-```
-
 ## Requirements
 
 > For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
