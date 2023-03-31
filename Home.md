@@ -97,9 +97,9 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 
 ## Guides and Tutorials
 
-### adsadsa
+### How to add a new exchange scraper
 
-#### Add your own scraper
+#### Add your scraper
 
 Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
