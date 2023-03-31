@@ -13,6 +13,13 @@ Optional:
 
 ## Getting Started
 
+Before you need to link dia repo:
+
+```shell
+ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/github.com/diadata-org/diadata"
+go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
+```
+
 Initialize the cluster:
 
 ```shell
