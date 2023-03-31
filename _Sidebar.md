@@ -1,0 +1,13 @@
+- Overview
+- Requirements
+- Getting Started
+  - Prepare the environment
+  - Creating an oracle
+- Accessing UIs and endpoints
+- Configuration
+- Debug & Troubleshooting
+- Tutorials and guides
+  - How to add a new exchange scraper
+  - How to add a new foreign scraper
+  - How to add a new liquidity scraper
+- Examples
