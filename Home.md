@@ -95,7 +95,21 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 * **InfluxDB Datastore**: localhost:8086
 * **Grafana Dashboard**: localhost:3000
 
-## Guides and Tutorials
+## Debug & Troubleshooting
+
+In order to show logs from cluster just type the following command:
+
+```sh
+kubectl logs <POD_NAME>
+```
+
+To debug InfluxDB writes, just change points in batch to see more frequent writes to influx (`pkg/model/db.go`):
+
+```go
+influxMaxPointsInBatch = 10
+```
+
+## Guides and tutorials
 
 ### How to add a new exchange scraper
 
