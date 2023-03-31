@@ -1,4 +1,3 @@
-- Overview
 - [Requirements](https://github.com/alexjorgef/diatestsuite/wiki#requirements)
 - [Getting Started](https://github.com/alexjorgef/diatestsuite/wiki#getting-started)
   - Prepare the environment
