@@ -1,6 +1,6 @@
 - Overview
 - Requirements
-- Getting Started
+- [Getting Started](https://github.com/alexjorgef/diatestsuite/wiki#getting-started)
   - Prepare the environment
   - Creating an oracle
 - Accessing UIs and endpoints
