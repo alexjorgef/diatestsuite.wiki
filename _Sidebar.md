@@ -5,7 +5,7 @@
   - Creating an oracle
 - Accessing UIs and endpoints
 - Configuration
-- Debug & Troubleshooting
+- [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
 - [Guides and tutorials](https://github.com/alexjorgef/diatestsuite/wiki#guides-and-tutorials)
   - How to add a new exchange scraper
   - How to add a new foreign scraper
