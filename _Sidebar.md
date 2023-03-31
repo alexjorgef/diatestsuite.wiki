@@ -8,6 +8,6 @@
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
 - [Guides and tutorials](https://github.com/alexjorgef/diatestsuite/wiki#guides-and-tutorials)
   - [How to add a new exchange scraper](https://github.com/alexjorgef/diatestsuite/wiki#how-to-add-a-new-exchange-scraper)
-  - How to add a new foreign scraper
+  - [How to add a new foreign scraper](https://github.com/alexjorgef/diatestsuite/wiki#how-to-add-a-new-foreign-scraper)
   - How to add a new liquidity scraper
 - Examples
