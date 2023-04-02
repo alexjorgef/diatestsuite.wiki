@@ -22,27 +22,25 @@ ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/githu
 go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
 ```
 
-Initialize the cluster:
+Initialize and warmup the cluster:
 
 ```shell
 ./deployments/init.sh
 ```
 
-Start the cluster's containers:
+Start the cluster's services and scrapers:
 
 ```shell
 ./deployments/start.sh
 ```
 
-You can stop the cluster with:
+You can stop and delete the entire cluster with:
+
+> Please make sure you know what you are doing
 
 ```shell
 minikube delete --profile=dia-vmprofile
 ```
-
-Stop and delete the entire cluster:
-
-> Be aware, this command delete all minikube nodes you have!
 
 ## Accessing UIs and endpoints
 
