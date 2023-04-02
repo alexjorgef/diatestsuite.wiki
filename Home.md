@@ -44,20 +44,25 @@ minikube delete --profile=dia-vmprofile
 
 ## Accessing UIs and endpoints
 
+### Grafana
+
 Forward the ports of UIs to your machine:
 
 ```shell
-# Grafana Dashboard
 kubectl port-forward diadata-clusterdev-grafana 3000:3000
+```
 
-# Kafka GUI
+After that, you can access Grafana and a Kafka GUI at [http://localhot:3000/](http://localhot:3000/)
+
+### Kafka
+
+Forward the ports of UIs to your machine:
+
+```shell
 kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
-After that, you can access Grafana and a Kafka GUI at:
-
-* **Grafana**: [http://localhot:3000/](http://localhot:3000/)
-* **Kafka UI (AKHQ)**: [http://localhot:8080/](http://localhot:8080/)
+After that, you can access AKHQ, the Kafka GUI at [http://localhot:8080/](http://localhot:8080/)
 
 Also, you can start the Kubernetes Dashboard UI:
 
