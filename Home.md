@@ -56,7 +56,7 @@ Forward the ports of UIs to your machine:
 kubectl port-forward diadata-clusterdev-grafana 3000:3000
 ```
 
-After that, you can access Grafana at [http://localhot:3000/](http://localhot:3000/)
+After that, you can access Grafana at [http://localhost:3000/](http://localhost:3000/)
 
 ### Kafka UI
 
@@ -66,7 +66,7 @@ Forward the ports of UIs to your machine:
 kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
-After that, you can access AKHQ, the Kafka GUI at [http://localhot:8080/](http://localhot:8080/)
+After that, you can access AKHQ, the Kafka GUI at [http://localhost:8080/](http://localhost:8080/)
 
 ### Kubernetes Dashboard UI
 
@@ -99,7 +99,7 @@ The routes available after you forward them to the host machine:
 * **REST Server**: localhost:8081
 * **GraphQL**:
   * **Server**: localhost:1111
-  * **Web UI**: [http://localhot:1111/](http://localhot:1111/)
+  * **Web UI**: [http://localhost:1111/](http://localhost:1111/)
 
 ### Data stores
 
