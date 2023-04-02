@@ -22,17 +22,15 @@ ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/githu
 go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
 ```
 
-
-
-> For advanced usage of minikube commands please check the official handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
-
-
-
 Initialize and warmup the cluster:
 
 ```shell
 ./deployments/init.sh
 ```
+
+### Creating an oracle
+
+> For advanced usage of minikube commands please check the official handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
 
 Start the cluster's services and scrapers:
 
