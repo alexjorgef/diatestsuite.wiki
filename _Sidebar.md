@@ -7,7 +7,7 @@
   - [Kafka UI](https://github.com/alexjorgef/diatestsuite/wiki#kafka-ui)
   - [Kubernetes Dashboard UI](https://github.com/alexjorgef/diatestsuite/wiki#kubernetes-dashboard-ui)
 - [Acessing data endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-data-endpoints)
-  - [DSADA](https://github.com/alexjorgef/diatestsuite/wiki#data-endpoints)
+  - [Delivery services](https://github.com/alexjorgef/diatestsuite/wiki#delivery-services)
 - Configuration
 - [Monitoring](https://github.com/alexjorgef/diatestsuite/wiki#monitoring)
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
