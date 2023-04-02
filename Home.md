@@ -56,8 +56,8 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 
 After that, you can access Grafana and a Kafka GUI at:
 
-* **Grafana**: [localhost:3000](http://localhot:3000)
-* **Kafka UI (AKHQ)**: [localhost:8080](http://localhot:8080)
+* **Grafana**: [localhost:3000](http://localhot:3000/)
+* **Kafka UI (AKHQ)**: [localhost:8080](http://localhot:8080/)
 
 Also, you can start the Kubernetes Dashboard UI:
 
