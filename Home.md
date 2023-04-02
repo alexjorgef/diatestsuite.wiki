@@ -76,9 +76,11 @@ After the dashboard service is ready, you can visit the web interface on your br
 
 [http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/](http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/)
 
-### Endpoints
+## Data Endpoints
 
-Forward ports to localhost:
+### Delivery services
+
+Forward data delivery service's ports to localhost:
 
 ```shell
 # REST Server
@@ -86,7 +88,20 @@ kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
 
 # GraphQL Server
 kubectl port-forward diadata-clusterdev-http-graphqlserver 1111:1111
+```
 
+The routes available after you forward them to the host machine:
+
+* **REST Server**: localhost:8081
+* **GraphQL**:
+  * **Server**: localhost:1111
+  * **Web UI**: [http://localhot:1111/](http://localhot:1111/)
+
+### Data stores
+
+Forward data stores:
+
+```shell
 # PostgreSQL Database
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 
@@ -101,8 +116,6 @@ kubectl port-forward influxdb-0 8086:8086
 
 The routes available after you forward them to the host machine:
 
-* **REST Server**: localhost:8081
-* **GraphQL Server**: localhost:1111
 * **PostgreSQL Database**: localhost:5432
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
