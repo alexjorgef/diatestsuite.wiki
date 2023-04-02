@@ -87,8 +87,6 @@ http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kuber
 
 For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
 
-https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md
-
 ### Endpoints
 
 > The routes are only available after you [forward service's ports](#forward-ports-to-localhost) to your host machine.
