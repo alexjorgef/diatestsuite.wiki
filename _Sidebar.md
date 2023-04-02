@@ -2,7 +2,7 @@
 - [Getting Started](https://github.com/alexjorgef/diatestsuite/wiki#getting-started)
   - Prepare the environment
   - Creating an oracle
-- Accessing UIs and endpoints
+- [Accessing UIs and endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-uis-and-endpoints)
 - Configuration
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
 - [Guides and tutorials](https://github.com/alexjorgef/diatestsuite/wiki#guides-and-tutorials)
