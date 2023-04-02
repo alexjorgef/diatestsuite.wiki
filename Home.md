@@ -48,8 +48,6 @@ Stop and delete the entire cluster:
 
 Forward ports to localhost:
 
-> https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md
-
 ```shell
 # REST Server
 kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
@@ -75,17 +73,21 @@ kubectl port-forward diadata-clusterdev-grafana 3000:3000
 kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
-Also, start the Kubernetes Dashboard UI to see your cluster:
+Also, you can start the Kubernetes Dashboard UI:
 
 ```shell
 minikube dashboard --url=true --port=8083
 ```
 
-After the dashboard service is ready, you can visit the web interface on your favorite browser:
+After the dashboard service is ready, you can visit the web interface on your browser:
 
 ```
 http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 ```
+
+For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
+
+https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md
 
 ### Endpoints
 
