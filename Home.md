@@ -64,6 +64,8 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 
 After that, you can access AKHQ, the Kafka GUI at [http://localhot:8080/](http://localhot:8080/)
 
+### Kubernetes Dashboard UI
+
 Also, you can start the Kubernetes Dashboard UI:
 
 ```shell
