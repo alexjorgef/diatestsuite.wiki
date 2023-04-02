@@ -52,7 +52,7 @@ Forward the ports of UIs to your machine:
 kubectl port-forward diadata-clusterdev-grafana 3000:3000
 ```
 
-After that, you can access Grafana and a Kafka GUI at [http://localhot:3000/](http://localhot:3000/)
+After that, you can access Grafana at [http://localhot:3000/](http://localhot:3000/)
 
 ### Kafka
 
