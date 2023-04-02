@@ -8,6 +8,7 @@
   - [Kubernetes Dashboard UI](https://github.com/alexjorgef/diatestsuite/wiki#kubernetes-dashboard-ui)
 - [Acessing data endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-data-endpoints)
   - [Delivery services](https://github.com/alexjorgef/diatestsuite/wiki#delivery-services)
+  - [Data stores](https://github.com/alexjorgef/diatestsuite/wiki#data-stores)
 - Configuration
 - [Monitoring](https://github.com/alexjorgef/diatestsuite/wiki#monitoring)
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
