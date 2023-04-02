@@ -1,6 +1,6 @@
 - [Requirements](https://github.com/alexjorgef/diatestsuite/wiki#requirements)
 - [Getting Started](https://github.com/alexjorgef/diatestsuite/wiki#getting-started)
-  - Prepare the environment
+  - [Prepare the environment](https://github.com/alexjorgef/diatestsuite/wiki#prepare-the-environment)
   - Creating an oracle
 - [Accessing UIs and endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-uis-and-endpoints)
   - [Grafana](https://github.com/alexjorgef/diatestsuite/wiki#grafana)
