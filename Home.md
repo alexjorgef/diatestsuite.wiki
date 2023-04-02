@@ -105,7 +105,7 @@ The routes available after you forward them to the host machine:
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
 
-### Monitoring
+## Monitoring
 
 For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
 
