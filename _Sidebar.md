@@ -4,6 +4,7 @@
   - Creating an oracle
 - [Accessing UIs and endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-uis-and-endpoints)
   - [Grafana](https://github.com/alexjorgef/diatestsuite/wiki#grafana)
+  - [Kafka UI](https://github.com/alexjorgef/diatestsuite/wiki#kafka-ui)
 - Configuration
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
 - [Guides and tutorials](https://github.com/alexjorgef/diatestsuite/wiki#guides-and-tutorials)
