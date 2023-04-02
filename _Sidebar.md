@@ -5,6 +5,7 @@
 - [Accessing UIs and endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-uis-and-endpoints)
   - [Grafana](https://github.com/alexjorgef/diatestsuite/wiki#grafana)
   - [Kafka UI](https://github.com/alexjorgef/diatestsuite/wiki#kafka-ui)
+  - [Kubernetes Dashboard UI](https://github.com/alexjorgef/diatestsuite/wiki#kubernetes-dashboard-ui)
 - Configuration
 - [Monitoring](https://github.com/alexjorgef/diatestsuite/wiki#monitoring)
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
