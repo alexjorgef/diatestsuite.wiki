@@ -1,7 +1,7 @@
 - [Requirements](https://github.com/alexjorgef/diatestsuite/wiki#requirements)
 - [Getting Started](https://github.com/alexjorgef/diatestsuite/wiki#getting-started)
   - [Prepare the environment](https://github.com/alexjorgef/diatestsuite/wiki#prepare-the-environment)
-  - Creating an oracle
+  - [Creating an oracle](https://github.com/alexjorgef/diatestsuite/wiki#creating-an-oracle)
 - [Accessing UIs and endpoints](https://github.com/alexjorgef/diatestsuite/wiki#accessing-uis-and-endpoints)
   - [Grafana](https://github.com/alexjorgef/diatestsuite/wiki#grafana)
   - [Kafka UI](https://github.com/alexjorgef/diatestsuite/wiki#kafka-ui)
