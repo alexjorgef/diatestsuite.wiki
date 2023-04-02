@@ -413,3 +413,11 @@ Add a constructor for the scraper:
 ```go
 func NewMySourceExchangeScraper(exchange dia.Exchange) *MySourceExchangeScraper {}
 ```
+
+## Other useful commands
+
+Clean unused resources on docker:
+
+```shell
+docker system prune -af
+```
