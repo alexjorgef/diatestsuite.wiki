@@ -13,7 +13,7 @@ Optional:
 
 ## Getting Started
 
-> For advanced usage of minikube commands please check the official handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
+### Prepare the environment
 
 Before you need to link dia repo:
 
@@ -21,6 +21,12 @@ Before you need to link dia repo:
 ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/github.com/diadata-org/diadata"
 go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
 ```
+
+
+
+> For advanced usage of minikube commands please check the official handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
+
+
 
 Initialize and warmup the cluster:
 
