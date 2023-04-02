@@ -56,8 +56,8 @@ kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 
 After that, you can access Grafana and a Kafka GUI at:
 
-* **Grafana**: [localhost:3000](http://localhot:3000/)
-* **Kafka UI (AKHQ)**: [localhost:8080](http://localhot:8080/)
+* **Grafana**: [http://localhot:3000/](http://localhot:3000/)
+* **Kafka UI (AKHQ)**: [http://localhot:8080/](http://localhot:8080/)
 
 Also, you can start the Kubernetes Dashboard UI:
 
@@ -67,11 +67,7 @@ minikube dashboard --url=true --port=8083
 
 After the dashboard service is ready, you can visit the web interface on your browser:
 
-```
-http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
-```
-
-For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
+[http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/](http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/)
 
 ### Endpoints
 
@@ -103,6 +99,10 @@ The routes available after you forward them to the host machine:
 * **PostgreSQL Database**: localhost:5432
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
+
+### Monitoring
+
+For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
 
 ## Debug & Troubleshooting
 
