@@ -6,6 +6,7 @@
   - [Grafana](https://github.com/alexjorgef/diatestsuite/wiki#grafana)
   - [Kafka UI](https://github.com/alexjorgef/diatestsuite/wiki#kafka-ui)
 - Configuration
+- [Monitoring](https://github.com/alexjorgef/diatestsuite/wiki#monitoring)
 - [Debug & Troubleshooting](https://github.com/alexjorgef/diatestsuite/wiki#debug--troubleshooting)
 - [Guides and tutorials](https://github.com/alexjorgef/diatestsuite/wiki#guides-and-tutorials)
   - [How to add a new exchange scraper](https://github.com/alexjorgef/diatestsuite/wiki#how-to-add-a-new-exchange-scraper)
