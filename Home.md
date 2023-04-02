@@ -13,6 +13,8 @@ Optional:
 
 ## Getting Started
 
+> For advanced usage of minikube commands please check the official handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
+
 Before you need to link dia repo:
 
 ```shell
@@ -32,37 +34,21 @@ Start the cluster's containers:
 ./deployments/start.sh
 ```
 
-## Advanced Usage
-
-> For more information about minikube CLI commands, check the handbook [here](https://minikube.sigs.k8s.io/docs/handbook/).
-
-You can stop the cluster's containers with:
+You can stop the cluster with:
 
 ```shell
-./deployments/stop.sh
-```
-
-Finally, start the Kubernetes Dashboard UI to see your cluster:
-
-```shell
-minikube dashboard --url=true --port=8083
-```
-
-After the dashboard service is ready, you can visit the web interface on your favorite browser:
-
-```
-http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
+minikube delete --profile=dia-vmprofile
 ```
 
 Stop and delete the entire cluster:
 
 > Be aware, this command delete all minikube nodes you have!
 
-```shell
-minikube delete --all --purge
-```
+## Acessing UIs
 
 Forward ports to localhost:
+
+> https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md
 
 ```shell
 # REST Server
@@ -89,7 +75,17 @@ kubectl port-forward diadata-clusterdev-grafana 3000:3000
 kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
-> https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md
+Also, start the Kubernetes Dashboard UI to see your cluster:
+
+```shell
+minikube dashboard --url=true --port=8083
+```
+
+After the dashboard service is ready, you can visit the web interface on your favorite browser:
+
+```
+http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
+```
 
 ### Endpoints
 
