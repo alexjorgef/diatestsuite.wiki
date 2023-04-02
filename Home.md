@@ -44,7 +44,7 @@ Stop and delete the entire cluster:
 
 > Be aware, this command delete all minikube nodes you have!
 
-## Acessing UIs
+## Accessing UIs and endpoints
 
 Forward ports to localhost:
 
