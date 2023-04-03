@@ -1,8 +1,5 @@
 # Developing, Testing and Building DIA
 
-Tooling for building and developing against Agones, with only dependencies being
-[Make](https://www.gnu.org/software/make/) and [Docker](https://www.docker.com)
-
 A toolkit for building and developing DIA platform
 
 ## Requirements
