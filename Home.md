@@ -16,7 +16,7 @@ This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, ru
 
 First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
-Next, we will create the development cluster. Run the script `./scripts/minikube-dev-cluster.sh` to create the `diadata` profile, and a Kubernetes cluster.
+Next, we will create the development cluster. Run the script `./scripts/minikubeDevCluster.sh` to create the `diadata` profile, and a Kubernetes cluster.
 
 First you need to prepare the environment:
 
