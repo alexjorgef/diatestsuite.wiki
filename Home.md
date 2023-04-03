@@ -27,7 +27,7 @@ minikube delete --profile=diadata
 For free up space:
 
 ```bash
-minikube ssh --profile=diadata -- docker system prune
+minikube ssh --profile=diadata -- docker system prune -af
 ```
 
 > For advanced usage of commands please check the [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/).
