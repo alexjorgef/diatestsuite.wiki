@@ -14,7 +14,7 @@ This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, ru
 
 > Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For other supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/).
 
-First, [install Minikube](https://github.com/kubernetes/minikube#installation). For advanced usage of commands please check the [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/).
+First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
 Next, we will create the development cluster. Run the script `./scripts/minikubeDevCluster.sh` to create the `diadata` profile, and a Kubernetes cluster.
 
@@ -24,12 +24,12 @@ You can stop and delete the cluster with:
 minikube delete --profile=diadata
 ```
 
+> For advanced usage of commands please check the [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/).
+
 ```shell
 ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/github.com/diadata-org/diadata"
 go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
 ```
-
-
 
 Start the cluster's services and scrapers:
 
