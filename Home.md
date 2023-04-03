@@ -7,7 +7,9 @@ A toolkit for building and developing DIA platform
 
 ## Requirements
 
-* [Docker](https://www.docker.com)
+* A system with at least 8GB of RAM;
+* A minimum of 20GB of disk space available;
+* [Docker](https://www.docker.com) installed on your system.
 
 ## Running a Minikube cluster
 
