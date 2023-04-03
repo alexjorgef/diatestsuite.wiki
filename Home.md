@@ -10,9 +10,9 @@ A toolkit for building and developing DIA platform
 
 ## Running a Minikube cluster
 
-> For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
-
 This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, running on an `diadata` profile
+
+> For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
 
 First you need to prepare the environment:
 
