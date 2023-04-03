@@ -12,12 +12,14 @@ A toolkit for building and developing DIA platform
 
 > For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
 
+Make sure you have this tools installed on your system:
+
 * [minikube](https://minikube.sigs.k8s.io/docs/): minikube quickly sets up a local Kubernetes cluster
 * [kubectl](https://kubernetes.io/docs/reference/kubectl/kubectl/): kubectl controls the Kubernetes cluster manager
 
-Optional:
+Optionally:
 
-* [k9s](https://k9scli.io/): k9s is a terminal based UI to interact with your Kubernetes clusters
+* [k9s](https://k9scli.io/): k9s is a terminal based UI (TUI) to interact with your Kubernetes clusters
 
 
 First you need to prepare the environment:
