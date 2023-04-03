@@ -12,7 +12,7 @@ A toolkit for building and developing DIA platform
 
 This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, running on an `diadata` profile.
 
-> Minikube runs on a virtualization layer on the host, the [docker](https://docs.docker.com/get-docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/).
+> Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/).
 
 Because Minikube runs on a virtualization layer on the host (usually Docker), some of the standard build and development Make targets need to be replaced by Minikube specific targets.
 
