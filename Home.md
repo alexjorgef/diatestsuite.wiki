@@ -14,12 +14,9 @@ This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, ru
 
 > Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For other supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/).
 
-Because Minikube runs on a virtualization layer on the host (usually Docker), some of the standard build and development Make targets need to be replaced by Minikube specific targets.
-
 First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
-Next we will create the Agones Minikube cluster. Run `make minikube-test-cluster` to create the `agones` profile,
-and a Kubernetes cluster of the supported version under this profile.
+Next, we will create the development cluster. Run the script `./scripts/minikube-dev-cluster.sh` to create the `diadata` profile, and a Kubernetes cluster.
 
 First you need to prepare the environment:
 
