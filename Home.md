@@ -20,20 +20,26 @@ Next, we will create the development cluster. Run the script `./scripts/minikube
 
 You can stop and delete the cluster with:
 
-```shell
+```bash
 minikube delete --profile=diadata
+```
+
+For free up space:
+
+```bash
+minikube ssh -- docker system prune
 ```
 
 > For advanced usage of commands please check the [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/).
 
-```shell
+```bash
 ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/github.com/diadata-org/diadata"
 go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
 ```
 
 Start the cluster's services and scrapers:
 
-```shell
+```bash
 ./deployments/start.sh
 ```
 
@@ -43,7 +49,7 @@ Start the cluster's services and scrapers:
 
 Forward the ports of UIs to your machine:
 
-```shell
+```bash
 kubectl port-forward diadata-clusterdev-grafana 3000:3000
 ```
 
@@ -53,7 +59,7 @@ After that, you can access Grafana at [http://localhost:3000/](http://localhost:
 
 Forward the ports of UIs to your machine:
 
-```shell
+```bash
 kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
 ```
 
@@ -63,7 +69,7 @@ After that, you can access AKHQ, the Kafka GUI at [http://localhost:8080/](http:
 
 Also, you can start the Kubernetes Dashboard UI:
 
-```shell
+```bash
 minikube dashboard --url=true --port=8083
 ```
 
@@ -77,7 +83,7 @@ After the dashboard service is ready, you can visit the web interface on your br
 
 Forward data delivery service's ports to localhost:
 
-```shell
+```bash
 # REST Server
 kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
 
@@ -96,7 +102,7 @@ The routes available after you forward them to the host machine:
 
 Forward data stores:
 
-```shell
+```bash
 # PostgreSQL Database
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 
@@ -234,7 +240,7 @@ spec:
 
 5. Deploy the definition you created in the previous step using *kubectl*:
 
-```shell
+```bash
 kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
 ```
 
@@ -435,6 +441,6 @@ func NewMySourceExchangeScraper(exchange dia.Exchange) *MySourceExchangeScraper 
 
 Clean unused resources on docker:
 
-```shell
+```bash
 docker system prune -af
 ```
