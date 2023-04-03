@@ -18,17 +18,9 @@ First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
 Next, we will create the development cluster. Run the script `./scripts/minikubeDevCluster.sh` to create the `diadata` profile, and a Kubernetes cluster.
 
-First you need to prepare the environment:
-
 ```shell
 ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/github.com/diadata-org/diadata"
 go mod edit -replace github.com/diadata-org/diadata="$GOPATH/src/github.com/diadata-org/diadata"
-```
-
-Initialize and warmup the cluster:
-
-```shell
-./deployments/init.sh
 ```
 
 ### Creating an oracle
