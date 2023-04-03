@@ -19,7 +19,7 @@ Make sure you have this tools installed on your system:
 
 Optionally:
 
-* [k9s](https://k9scli.io/): k9s is a terminal based UI (TUI) to interact with your Kubernetes clusters
+* [k9s](https://k9scli.io/): a terminal based UI (TUI) to interact with your Kubernetes clusters
 
 
 First you need to prepare the environment:
