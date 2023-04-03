@@ -1,9 +1,15 @@
-A toolkit for testing DIA services locally, the next documentation will explain the details of the environment.
+# Developing, Testing and Building DIA
+
+Tooling for building and developing against Agones, with only dependencies being
+[Make](https://www.gnu.org/software/make/) and [Docker](https://www.docker.com)
+
+A toolkit for building and developing DIA platform
 
 ## Requirements
 
 > For supported minikube's drivers check [the official documentation](https://minikube.sigs.k8s.io/docs/drivers/). The [docker](https://docs.docker.com/get-docker/) driver is the recommended and default option, therefore should be seen as requirement.
 
+* [Docker](https://www.docker.com)
 * [minikube](https://minikube.sigs.k8s.io/docs/): minikube quickly sets up a local Kubernetes cluster
 * [kubectl](https://kubernetes.io/docs/reference/kubectl/kubectl/): kubectl controls the Kubernetes cluster manager
 
@@ -11,11 +17,9 @@ Optional:
 
 * [k9s](https://k9scli.io/): k9s is a terminal based UI to interact with your Kubernetes clusters
 
-## Getting Started
+## Running a Minikube cluster
 
-### Prepare the environment
-
-Before you need to link dia repo:
+First you need to prepare the environment:
 
 ```shell
 ln -sfn /home/alex/ProgrammingFiles/ghf/diadata-org--diadata/ "$GOPATH/src/github.com/diadata-org/diadata"
