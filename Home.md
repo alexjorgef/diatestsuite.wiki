@@ -107,7 +107,7 @@ Forward data stores:
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 
 # Redis Cache
-kubectl port-forward diadata-clusterdev-db-redis 6379:6379
+kubectl port-forward redis 6379:6379
 
 # InfluxDB Datastore
 kubectl port-forward diadata-influx 8086:8086
@@ -233,7 +233,7 @@ spec:
     - name: INFLUXPASSWORD
       value: diadata_pw
     - name: REDISURL
-      value: clusterdev-db-redis-service.default.svc.cluster.local:6379
+      value: redis.default.svc.cluster.local:6379
     - name: KAFKAURL
       value: clusterdev-db-kafka-service.default.svc.cluster.local:9094
 ```
