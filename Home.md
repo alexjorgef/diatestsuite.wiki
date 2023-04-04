@@ -107,7 +107,7 @@ Forward data stores:
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 
 # Redis Cache
-kubectl port-forward redis 6379:6379
+kubectl port-forward deployment/redis 6379:6379
 
 # InfluxDB Datastore
 kubectl port-forward diadata-influx 8086:8086
