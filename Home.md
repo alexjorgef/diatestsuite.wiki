@@ -110,7 +110,7 @@ kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 kubectl port-forward diadata-clusterdev-db-redis 6379:6379
 
 # InfluxDB Datastore
-kubectl port-forward diadata-clusterdev-db-influx 8086:8086
+kubectl port-forward diadata-influx 8086:8086
 kubectl port-forward diadata-clusterdev-db-influx-migration2 8086:8086
 kubectl port-forward influxdb-0 8086:8086
 ```
