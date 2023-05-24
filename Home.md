@@ -128,11 +128,7 @@ spec:
 kubectl create -f "deployments/k8s-yaml/<YOUR_SCRAPER>.yaml"
 ```
 
-Hooray 🎉 You can check if the scraper is properly running by printing the logs:
-
-```shell
-kubectl logs <YOUR_SCRAPER>
-```
+Hooray 🎉 By this moment your scraper should be running
 
 ---
 
