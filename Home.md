@@ -12,7 +12,7 @@
 minikube start
 ```
 
-* Don't forget to build the images necessary to run the DIA platform:
+* With the DIA's repository cloned, and at the root directory of the project, build the necessary containers to run the platform:
 
 ```shell
 ./scripts/minikubeBuild.sh
