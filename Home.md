@@ -12,7 +12,7 @@ A toolkit for building and developing DIA platform
 
 This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, running on an `diadata` profile.
 
-> Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For other supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). Also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced usage of commands.
+> Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For other supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). Also, check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced usage of commands.
 
 First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
@@ -24,7 +24,7 @@ Next, we will create the development environment in an isolated cluster profile:
 
 ## Guides and tutorials
 
-Now that you have the local cluster running, you are ready to test the scrapers
+Now that you have the local cluster running, you are ready to start.
 
 ### How to add a new exchange scraper
 
