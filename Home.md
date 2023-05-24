@@ -20,8 +20,6 @@ minikube image build -t us.icr.io/dia-registry/devops/build:latest -f build/buil
 minikube image build -t us.icr.io/dia-registry/devops/build-117:latest -f build/build/Dockerfile-DiadataBuild-117 .
 minikube image build -t diadata.filtersblockservice:latest -f build/Dockerfile-filtersBlockService .
 minikube image build -t diadata.tradesblockservice:latest -f build/Dockerfile-tradesBlockService .
-minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
-minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
 ```
 
 * Run the initialization script to set up the necessary services (the Redis cache, the Kafka streams, and the PostgreSQL and InfluxDB databases):
