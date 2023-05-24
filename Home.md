@@ -34,13 +34,11 @@ kubectl create -f deployments/k8s-yaml/tradesblockservice.yaml
 kubectl create -f deployments/k8s-yaml/filtersblockservice.yaml
 ```
 
-## Guides and tutorials
-
 Now that you have the local cluster running, you are ready to start.
 
-### How to add a new exchange scraper
+## How to add a new exchange scraper
 
-#### Add your scraper
+### Add your scraper
 
 Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
