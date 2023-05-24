@@ -252,7 +252,7 @@ func (s *ExchangeScraper) error() error {}
 func (s *ExchangeScraper) setError(err error) {}
 ```
 
-## Accessing UIs and endpoints
+## Accessing UIs and data endpoints
 
 ### Grafana
 
@@ -285,8 +285,6 @@ minikube dashboard --url=true --port=8083
 After the dashboard service is ready, you can visit the web interface on your browser:
 
 [http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/](http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/)
-
-## Accessing Data Endpoints
 
 ### Delivery services
 
