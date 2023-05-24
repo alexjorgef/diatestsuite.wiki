@@ -90,6 +90,13 @@ COPY . /diadata
 RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
 ```
 
+* Build the necessary service's containers:
+
+```shell
+minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
+minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
+```
+
 * Set up a manifest for the new exchange scraper by creating a new `customscraper.yaml` file. You can take some references from existing files, or just copy the following template:
 
 ```yaml
