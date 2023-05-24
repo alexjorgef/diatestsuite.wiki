@@ -302,26 +302,11 @@ The routes available after you forward them to the host machine:
 
 ### Data stores
 
-Forward data stores:
+Forward data stores service's ports to localhost:
 
-```shell
-# PostgreSQL Database
-kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
-
-# Redis Cache
-kubectl port-forward deployment/redis 6379:6379
-
-# InfluxDB Datastore
-kubectl port-forward diadata-influx 8086:8086
-kubectl port-forward diadata-clusterdev-db-influx-migration2 8086:8086
-kubectl port-forward influxdb-0 8086:8086
-```
-
-The routes available after you forward them to the host machine:
-
-* **PostgreSQL Database**: localhost:5432
-* **Redis Cache**: localhost:6379
-* **InfluxDB Datastore**: localhost:8086
+* PostgreSQL Database: `kubectl port-forward deployment/postgres 5432:5432`
+* Redis Cache: `kubectl port-forward deployment/redis 6379:6379`
+* InfluxDB Database: `kubectl port-forward deployment/influx 8086:8086`
 
 ## Other useful commands
 
