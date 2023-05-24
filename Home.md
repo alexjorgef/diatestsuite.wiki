@@ -281,25 +281,6 @@ minikube dashboard --url=true --port=8083
 
 After the dashboard service is ready, you can visit the web interface on your browser.
 
-### Delivery services
-
-Forward data delivery service's ports to localhost:
-
-```shell
-# REST Server
-kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
-
-# GraphQL Server
-kubectl port-forward diadata-clusterdev-http-graphqlserver 1111:1111
-```
-
-The routes available after you forward them to the host machine:
-
-* **REST Server**: localhost:8081
-* **GraphQL**:
-  * **Server**: localhost:1111
-  * **Web UI**: [http://localhost:1111/](http://localhost:1111/)
-
 ### Data stores
 
 Forward data stores service's ports to localhost:
