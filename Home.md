@@ -85,7 +85,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 #### Steps to run the scraper locally
 
-* Modify the `build/Dockerfile-genericCollector` file and add these two Dockerfile steps before the `RUN go mod tidy`... step:
+* Modify the [`build/Dockerfile-genericCollector`](https://github.com/diadata-org/diadata/blob/master/build/Dockerfile-genericCollector) file and add these two Dockerfile steps before the `RUN go mod tidy` step:
 
 ```dockerfile
 COPY . /diadata
