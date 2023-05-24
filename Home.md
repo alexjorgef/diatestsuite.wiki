@@ -19,9 +19,7 @@ First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 Next, we will create the development environment in an isolated cluster profile:
 
 ```shell
-minikube start --kubernetes-version="v1.25.8" \
-    --profile="diadata" \
-    --driver="docker"
+minikube start
 ```
 
 Don't forget to build the images necessary to run the DIA platform:
