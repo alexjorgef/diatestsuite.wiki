@@ -16,7 +16,7 @@ This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, ru
 
 First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
-Next, we will create the development environment in an isolated cluster profile:
+Next, we will start the development environment by starting a Minikube's node:
 
 ```shell
 minikube start
