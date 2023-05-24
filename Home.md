@@ -15,13 +15,23 @@ minikube start
 * With the DIA's repository cloned, and at the root directory of the project, build the necessary containers:
 
 ```shell
-./scripts/minikubeBuild.sh
+minikube image build -t us.icr.io/dia-registry/devops/build:latest -f build/build/Dockerfile-DiadataBuild .
+minikube image build -t us.icr.io/dia-registry/devops/build-117:latest -f build/build/Dockerfile-DiadataBuild-117 .
+minikube image build -t diadata.filtersblockservice:latest -f build/Dockerfile-filtersBlockService .
+minikube image build -t diadata.tradesblockservice:latest -f build/Dockerfile-tradesBlockService .
+minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
+minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
 ```
 
 * Run the initialization script to set up the necessary services (the Redis cache, the Kafka streams, and the PostgreSQL and InfluxDB databases):
 
 ```shell
-./scripts/minikubeInstall.sh
+kubectl create -f deployments/k8s-yaml/influx.yaml
+kubectl create -f deployments/k8s-yaml/redis.yaml
+kubectl create -f deployments/k8s-yaml/postgres.yaml
+kubectl create -f deployments/k8s-yaml/kafka.yaml
+kubectl create -f deployments/k8s-yaml/tradesblockservice.yaml
+kubectl create -f deployments/k8s-yaml/filtersblockservice.yaml
 ```
 
 ## Guides and tutorials
