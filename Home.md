@@ -92,34 +92,62 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 apiVersion: "v1"
 kind: Pod
 metadata:
-  name: "exchangescraper-mysource"
+  name: "exchangescraper-coinbase"
 spec:
   containers:
-  - name: exchangescraper-mysource
-    image: dia-exchangescraper-collector:0.1
+  - name: exchangescraper-coinbase
+    image: diadata.exchangescrapercollector:latest
+    imagePullPolicy: Never
     command: ["collector"]
-    args: ["-exchange=MySource", "-mode=current", "-pairsfile=true"]
+    args: ["-exchange=CoinBase", "-mode=current", "-pairsfile=true"]
     env:
     - name: USE_ENV
-      value: true
+      value: "true"
     - name: POSTGRES_USER
-      value: diadata_psql_user
+      value: "postgres"
     - name: POSTGRES_PASSWORD
-      value: diadata_psql_pass
+      value: "password"
     - name: POSTGRES_DB
-      value: diadata_psql_db
+      value: "postgres"
     - name: POSTGRES_HOST
-      value: clusterdev-db-postgres-service.default.svc.cluster.local
+      value: "postgres.default.svc.cluster.local"
     - name: INFLUXURL
-      value: http://clusterdev-db-influx-service.default.svc.cluster.local:8086
+      value: "http://influx.default.svc.cluster.local:8086"
     - name: INFLUXUSER
-      value: diadata_user
+      value: "test"
     - name: INFLUXPASSWORD
-      value: diadata_pw
+      value: "testtest"
     - name: REDISURL
-      value: redis.default.svc.cluster.local:6379
+      value: "redis.default.svc.cluster.local:6379"
     - name: KAFKAURL
-      value: clusterdev-db-kafka-service.default.svc.cluster.local:9094
+      value: "kafka.default.svc.cluster.local:9094"
+  initContainers:
+  - name: pairdiscovery-coinbase
+    image: diadata.pairdiscoveryservice:latest
+    imagePullPolicy: Never
+    command: ["pairDiscoveryService"]
+    args: ["-exchange=CoinBase", "-mode=verification"]
+    env:
+    - name: USE_ENV
+      value: "true"
+    - name: POSTGRES_USER
+      value: "postgres"
+    - name: POSTGRES_PASSWORD
+      value: "password"
+    - name: POSTGRES_DB
+      value: "postgres"
+    - name: POSTGRES_HOST
+      value: "postgres.default.svc.cluster.local"
+    - name: INFLUXURL
+      value: "http://influx.default.svc.cluster.local:8086"
+    - name: INFLUXUSER
+      value: "test"
+    - name: INFLUXPASSWORD
+      value: "testtest"
+    - name: REDISURL
+      value: "redis.default.svc.cluster.local:6379"
+    - name: KAFKAURL
+      value: "kafka.default.svc.cluster.local:9094"
 ```
 
 * Deploy the definition you created in the previous step using *kubectl*:
