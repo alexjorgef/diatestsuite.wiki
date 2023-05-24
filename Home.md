@@ -1,15 +1,11 @@
-# Developing, Testing, and Building DIA
-
-A toolkit for building and developing the DIA platform
+# Developing, Testing, and Building the DIA platform with Minikube
 
 ## Requirements
 
 * A system with at least 8GB of RAM;
 * [Docker](https://www.docker.com) installed on your system.
 
-## Running a Minikube cluster
-
-This will setup a [Minikube](https://github.com/kubernetes/minikube) cluster, running on an `diadata` profile.
+## Running a local cluster
 
 > Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For other supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). Also, check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced usage of commands.
 
