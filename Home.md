@@ -18,6 +18,12 @@ minikube start
 ./scripts/minikubeBuild.sh
 ```
 
+* Run the initialization script to set up the necessary services:
+
+```shell
+./scripts/minikubeInstall.sh
+```
+
 ## Guides and tutorials
 
 Now that you have the local cluster running, you are ready to start.
@@ -70,14 +76,8 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 #### Steps to run the scraper locally
 
-1. Navigate to the root directory of the project.
-2. Run the initialization script to set up the local development cluster:
-
-```shell
-./scripts/minikubeInstallScrapers.sh
-```
-
-3. Start the required services by running the start script, which will prepare the Redis, PostgreSQL, and InfluxDB databases:
+* Navigate to the root directory of the project.
+* Start the required services by running the start script, which will prepare the Redis, PostgreSQL, and InfluxDB databases:
 
 ```shell
 ./deployments/start.sh
