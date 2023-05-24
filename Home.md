@@ -18,7 +18,7 @@ minikube start
 ./scripts/minikubeBuild.sh
 ```
 
-* Run the initialization script to set up the necessary services:
+* Run the initialization script to set up the necessary services (the Redis cache, the Kafka streams, and the PostgreSQL and InfluxDB databases):
 
 ```shell
 ./scripts/minikubeInstall.sh
