@@ -291,15 +291,14 @@ Forward data stores service's ports to localhost:
 
 ## Other useful commands
 
-You can stop and delete the cluster with these two scripts:
+You can stop the cluster with:
 
 ```shell
-./scripts/minikubeStop.sh
-./scripts/minikubeDelete.sh
+minikube stop
 ```
 
-Clean unused resources on docker:
+Also, the command for deleting the node's cluster is:
 
 ```shell
-docker system prune -af
+minikube delete
 ```
