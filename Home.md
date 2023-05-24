@@ -85,7 +85,12 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 #### Steps to run the scraper locally
 
-* Modify the `build/Dockerfile-genericCollector` file and 
+* Modify the `build/Dockerfile-genericCollector` file and add these two Dockerfile steps before the `RUN go mod tidy`... step:
+
+```dockerfile
+COPY . /diadata
+RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
+```
 
 * Set up a manifest for the new exchange scraper by creating a new `customscraper.yaml` file. You can take some references from existing files, or just copy the following template:
 
