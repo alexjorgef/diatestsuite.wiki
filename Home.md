@@ -1,6 +1,6 @@
-# Developing, Testing and Building DIA
+# Developing, Testing, and Building DIA
 
-A toolkit for building and developing DIA platform
+A toolkit for building and developing the DIA platform
 
 ## Requirements
 
