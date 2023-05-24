@@ -305,6 +305,7 @@ The routes available after you forward them to the host machine:
 * **PostgreSQL Database**: localhost:5432
 * **Redis Cache**: localhost:6379
 * **InfluxDB Datastore**: localhost:8086
+
 ## Other useful commands
 
 You can stop and delete the cluster with these two scripts:
