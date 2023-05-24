@@ -24,6 +24,8 @@ Next, we will create the development environment in an isolated cluster profile:
 
 ## Guides and tutorials
 
+Now that you have the local cluster running, you are ready to test the scrapers
+
 ### How to add a new exchange scraper
 
 #### Add your scraper
