@@ -254,37 +254,15 @@ func (s *ExchangeScraper) setError(err error) {}
 
 ## Accessing UIs and data endpoints
 
-### Grafana
+### Kubernetes Dashboard
 
-Forward the ports of UIs to your machine:
-
-```bash
-kubectl port-forward diadata-clusterdev-grafana 3000:3000
-```
-
-After that, you can access Grafana at [http://localhost:3000/](http://localhost:3000/)
-
-### Kafka UI
-
-Forward the ports of UIs to your machine:
-
-```bash
-kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
-```
-
-After that, you can access AKHQ, the Kafka GUI at [http://localhost:8080/](http://localhost:8080/)
-
-### Kubernetes Dashboard UI
-
-Also, you can start the Kubernetes Dashboard UI:
+Also, you can start the Kubernetes Dashboard with the following command:
 
 ```bash
 minikube dashboard --url=true --port=8083
 ```
 
-After the dashboard service is ready, you can visit the web interface on your browser:
-
-[http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/](http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/)
+After the dashboard service is ready, you can visit the web interface on your browser.
 
 ### Delivery services
 
