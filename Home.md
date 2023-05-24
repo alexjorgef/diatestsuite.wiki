@@ -76,14 +76,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 #### Steps to run the scraper locally
 
-* Navigate to the root directory of the project.
-* Start the required services by running the start script, which will prepare the Redis, PostgreSQL, and InfluxDB databases:
-
-```shell
-./deployments/start.sh
-```
-
-4. Set up a deployment for the new exchange scraper by creating a new `deployments/k8s-yaml/exchangescraper-mysource.yaml` file and using the following template:
+* Set up a manifest for the new exchange scraper by creating a new `deployments/k8s-yaml/<YOUR_SCRAPER>.yaml` file. You can use the following template:
 
 ```yaml
 apiVersion: "v1"
@@ -119,16 +112,16 @@ spec:
       value: clusterdev-db-kafka-service.default.svc.cluster.local:9094
 ```
 
-5. Deploy the definition you created in the previous step using *kubectl*:
+* Deploy the definition you created in the previous step using *kubectl*:
 
 ```shell
-kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
+kubectl create -f "deployments/k8s-yaml/<YOUR_SCRAPER>.yaml"
 ```
 
 Hooray 🎉 You can check if the scraper is properly running by printing the logs:
 
 ```shell
-kubectl logs -f exchangescraper-mysource
+kubectl logs <YOUR_SCRAPER>
 ```
 
 ---
