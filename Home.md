@@ -98,7 +98,7 @@ RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
 apiVersion: "v1"
 kind: Pod
 metadata:
-  name: "exchangescraper-coinbase"
+  name: "exchangescraper-customscraper"
 spec:
   containers:
   - name: exchangescraper-customscraper
