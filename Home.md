@@ -4,15 +4,15 @@
 
 > Minikube runs on a virtualization layer on the host, the [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option, therefore should be seen as a requirement. For other supported drivers check [the Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). Also, check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced usage of commands.
 
-1. First, [install Minikube](https://github.com/kubernetes/minikube#installation).
+* First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
-2. Next, we will start the development environment by starting a Minikube's node:
+* Next, we will start the development environment by starting a Minikube's node:
 
 ```shell
 minikube start
 ```
 
-3. Don't forget to build the images necessary to run the DIA platform:
+* Don't forget to build the images necessary to run the DIA platform:
 
 ```shell
 ./scripts/minikubeBuild.sh
