@@ -18,13 +18,13 @@ First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
 Next, we will create the development environment in an isolated cluster profile:
 
-```bash
+```shell
 ./scripts/minikubeStart.sh
 ```
 
 Don't forget to build the images necessary to run the DIA platform:
 
-```bash
+```shell
 ./scripts/minikubeBuild.sh
 ```
 
@@ -83,13 +83,13 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 1. Navigate to the root directory of the project.
 2. Run the initialization script to set up the local development cluster:
 
-```sh
-./deployments/init.sh
+```shell
+./scripts/minikubeInstallScrapers.sh
 ```
 
 3. Start the required services by running the start script, which will prepare the Redis, PostgreSQL, and InfluxDB databases:
 
-```sh
+```shell
 ./deployments/start.sh
 ```
 
@@ -131,13 +131,13 @@ spec:
 
 5. Deploy the definition you created in the previous step using *kubectl*:
 
-```bash
+```shell
 kubectl create -f "deployments/k8s-yaml/exchangescraper-mysource.yaml"
 ```
 
 Hooray 🎉 You can check if the scraper is properly running by printing the logs:
 
-```sh
+```shell
 kubectl logs -f exchangescraper-mysource
 ```
 
@@ -258,7 +258,7 @@ func (s *ExchangeScraper) setError(err error) {}
 
 Also, you can start the Kubernetes Dashboard with the following command:
 
-```bash
+```shell
 minikube dashboard --url=true --port=8083
 ```
 
@@ -268,7 +268,7 @@ After the dashboard service is ready, you can visit the web interface on your br
 
 Forward data delivery service's ports to localhost:
 
-```bash
+```shell
 # REST Server
 kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
 
@@ -287,7 +287,7 @@ The routes available after you forward them to the host machine:
 
 Forward data stores:
 
-```bash
+```shell
 # PostgreSQL Database
 kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
 
@@ -310,13 +310,13 @@ The routes available after you forward them to the host machine:
 
 You can stop and delete the cluster with these two scripts:
 
-```bash
+```shell
 ./scripts/minikubeStop.sh
 ./scripts/minikubeDelete.sh
 ```
 
 Clean unused resources on docker:
 
-```bash
+```shell
 docker system prune -af
 ```
