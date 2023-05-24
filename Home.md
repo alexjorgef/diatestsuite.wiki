@@ -28,102 +28,6 @@ You can stop and delete the cluster with:
 minikube delete --profile=diadata
 ```
 
-## Accessing UIs and endpoints
-
-### Grafana
-
-Forward the ports of UIs to your machine:
-
-```bash
-kubectl port-forward diadata-clusterdev-grafana 3000:3000
-```
-
-After that, you can access Grafana at [http://localhost:3000/](http://localhost:3000/)
-
-### Kafka UI
-
-Forward the ports of UIs to your machine:
-
-```bash
-kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
-```
-
-After that, you can access AKHQ, the Kafka GUI at [http://localhost:8080/](http://localhost:8080/)
-
-### Kubernetes Dashboard UI
-
-Also, you can start the Kubernetes Dashboard UI:
-
-```bash
-minikube dashboard --url=true --port=8083
-```
-
-After the dashboard service is ready, you can visit the web interface on your browser:
-
-[http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/](http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/)
-
-## Accessing Data Endpoints
-
-### Delivery services
-
-Forward data delivery service's ports to localhost:
-
-```bash
-# REST Server
-kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
-
-# GraphQL Server
-kubectl port-forward diadata-clusterdev-http-graphqlserver 1111:1111
-```
-
-The routes available after you forward them to the host machine:
-
-* **REST Server**: localhost:8081
-* **GraphQL**:
-  * **Server**: localhost:1111
-  * **Web UI**: [http://localhost:1111/](http://localhost:1111/)
-
-### Data stores
-
-Forward data stores:
-
-```bash
-# PostgreSQL Database
-kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
-
-# Redis Cache
-kubectl port-forward deployment/redis 6379:6379
-
-# InfluxDB Datastore
-kubectl port-forward diadata-influx 8086:8086
-kubectl port-forward diadata-clusterdev-db-influx-migration2 8086:8086
-kubectl port-forward influxdb-0 8086:8086
-```
-
-The routes available after you forward them to the host machine:
-
-* **PostgreSQL Database**: localhost:5432
-* **Redis Cache**: localhost:6379
-* **InfluxDB Datastore**: localhost:8086
-
-## Monitoring
-
-For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
-
-## Debug & Troubleshooting
-
-In order to show logs from cluster just type the following command:
-
-```sh
-kubectl logs <POD_NAME>
-```
-
-To debug InfluxDB writes, just change points in batch to see more frequent writes to influx (`pkg/model/db.go`):
-
-```go
-influxMaxPointsInBatch = 10
-```
-
 ## Guides and tutorials
 
 ### How to add a new exchange scraper
@@ -420,6 +324,103 @@ Add a constructor for the scraper:
 
 ```go
 func NewMySourceExchangeScraper(exchange dia.Exchange) *MySourceExchangeScraper {}
+```
+
+
+## Accessing UIs and endpoints
+
+### Grafana
+
+Forward the ports of UIs to your machine:
+
+```bash
+kubectl port-forward diadata-clusterdev-grafana 3000:3000
+```
+
+After that, you can access Grafana at [http://localhost:3000/](http://localhost:3000/)
+
+### Kafka UI
+
+Forward the ports of UIs to your machine:
+
+```bash
+kubectl port-forward diadata-clusterdev-db-kafka 8080:8080
+```
+
+After that, you can access AKHQ, the Kafka GUI at [http://localhost:8080/](http://localhost:8080/)
+
+### Kubernetes Dashboard UI
+
+Also, you can start the Kubernetes Dashboard UI:
+
+```bash
+minikube dashboard --url=true --port=8083
+```
+
+After the dashboard service is ready, you can visit the web interface on your browser:
+
+[http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/](http://127.0.0.1:8083/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/)
+
+## Accessing Data Endpoints
+
+### Delivery services
+
+Forward data delivery service's ports to localhost:
+
+```bash
+# REST Server
+kubectl port-forward diadata-clusterdev-http-restserver 8081:8081
+
+# GraphQL Server
+kubectl port-forward diadata-clusterdev-http-graphqlserver 1111:1111
+```
+
+The routes available after you forward them to the host machine:
+
+* **REST Server**: localhost:8081
+* **GraphQL**:
+  * **Server**: localhost:1111
+  * **Web UI**: [http://localhost:1111/](http://localhost:1111/)
+
+### Data stores
+
+Forward data stores:
+
+```bash
+# PostgreSQL Database
+kubectl port-forward diadata-clusterdev-db-postgres 5432:5432
+
+# Redis Cache
+kubectl port-forward deployment/redis 6379:6379
+
+# InfluxDB Datastore
+kubectl port-forward diadata-influx 8086:8086
+kubectl port-forward diadata-clusterdev-db-influx-migration2 8086:8086
+kubectl port-forward influxdb-0 8086:8086
+```
+
+The routes available after you forward them to the host machine:
+
+* **PostgreSQL Database**: localhost:5432
+* **Redis Cache**: localhost:6379
+* **InfluxDB Datastore**: localhost:8086
+
+## Monitoring
+
+For monitoring the cluster resources we install a Prometheus operator that has multiple services with user interfaces, please check the [kube-prometheus documentation](https://github.com/prometheus-operator/kube-prometheus/blob/main/docs/access-ui.md).
+
+## Debug & Troubleshooting
+
+In order to show logs from cluster just type the following command:
+
+```sh
+kubectl logs <POD_NAME>
+```
+
+To debug InfluxDB writes, just change points in batch to see more frequent writes to influx (`pkg/model/db.go`):
+
+```go
+influxMaxPointsInBatch = 10
 ```
 
 ## Other useful commands
