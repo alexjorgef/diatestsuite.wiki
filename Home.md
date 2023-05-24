@@ -22,12 +22,6 @@ Next, we will create the development environment in an isolated cluster profile:
 ./scripts/minikubeStart.sh
 ```
 
-You can stop and delete the cluster with:
-
-```bash
-minikube delete --profile=diadata
-```
-
 ## Guides and tutorials
 
 ### How to add a new exchange scraper
@@ -424,6 +418,13 @@ influxMaxPointsInBatch = 10
 ```
 
 ## Other useful commands
+
+You can stop and delete the cluster with these two scripts:
+
+```bash
+./scripts/minikubeStop.sh
+./scripts/minikubeDelete.sh
+```
 
 Clean unused resources on docker:
 
