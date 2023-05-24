@@ -12,7 +12,8 @@
 minikube start
 ```
 
-* With the DIA's repository cloned, and at the root directory of the project, build the necessary containers:
+* Clone the DIA repository and change your directory to the root directory of the project;
+* Build the necessary service's containers:
 
 ```shell
 minikube image build -t us.icr.io/dia-registry/devops/build:latest -f build/build/Dockerfile-DiadataBuild .
@@ -83,6 +84,8 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 > For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
 #### Steps to run the scraper locally
+
+* Modify the `build/Dockerfile-genericCollector` file and 
 
 * Set up a manifest for the new exchange scraper by creating a new `customscraper.yaml` file. You can take some references from existing files, or just copy the following template:
 
