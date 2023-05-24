@@ -22,6 +22,12 @@ Next, we will create the development environment in an isolated cluster profile:
 ./scripts/minikubeStart.sh
 ```
 
+Don't forget to build the images necessary to run the DIA platform:
+
+```bash
+./scripts/minikubeBuild.sh
+```
+
 ## Guides and tutorials
 
 Now that you have the local cluster running, you are ready to start.
