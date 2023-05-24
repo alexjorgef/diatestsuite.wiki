@@ -86,7 +86,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 #### Steps to run the scraper locally
 
-* Set up a manifest for the new exchange scraper by creating a new `deployments/k8s-yaml/<YOUR_SCRAPER>.yaml` file. You can use the following template:
+* Set up a manifest for the new exchange scraper by creating a new `YourScraper.yaml` file. You can use the following template:
 
 ```yaml
 apiVersion: "v1"
@@ -95,11 +95,11 @@ metadata:
   name: "exchangescraper-coinbase"
 spec:
   containers:
-  - name: exchangescraper-coinbase
+  - name: exchangescraper-yourscraper
     image: diadata.exchangescrapercollector:latest
     imagePullPolicy: Never
     command: ["collector"]
-    args: ["-exchange=CoinBase", "-mode=current", "-pairsfile=true"]
+    args: ["-exchange=YourScraper", "-mode=current", "-pairsfile=true"]
     env:
     - name: USE_ENV
       value: "true"
@@ -122,11 +122,11 @@ spec:
     - name: KAFKAURL
       value: "kafka.default.svc.cluster.local:9094"
   initContainers:
-  - name: pairdiscovery-coinbase
+  - name: pairdiscovery-yourscraper
     image: diadata.pairdiscoveryservice:latest
     imagePullPolicy: Never
     command: ["pairDiscoveryService"]
-    args: ["-exchange=CoinBase", "-mode=verification"]
+    args: ["-exchange=YourScraper", "-mode=verification"]
     env:
     - name: USE_ENV
       value: "true"
@@ -150,10 +150,10 @@ spec:
       value: "kafka.default.svc.cluster.local:9094"
 ```
 
-* Deploy the definition you created in the previous step using *kubectl*:
+* Deploy the manifest you created in the previous step using _kubectl_ command:
 
 ```shell
-kubectl create -f "deployments/k8s-yaml/<YOUR_SCRAPER>.yaml"
+kubectl create -f YourScraper.yaml
 ```
 
 Hooray 🎉 By this moment your scraper should be running
