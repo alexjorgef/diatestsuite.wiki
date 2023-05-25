@@ -112,7 +112,7 @@ minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-
 minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
 ```
 
-* Set up a manifest for the new exchange scraper by creating a new `customscraper.yaml` file. You can take some references from existing files, or just copy the following template:
+* Set up a manifest for the new exchange scraper by creating a new `mysource.yaml` file. You can take some references from existing files, or just copy the following template:
 
 ```yaml
 apiVersion: "v1"
@@ -176,10 +176,16 @@ spec:
       value: "kafka.default.svc.cluster.local:9094"
 ```
 
+* Before running the manifest, you should create a new entry on database for the new exchange:
+
+```shell
+kubectl exec -it deployment/postgres -- psql -U postgres -c "INSERT INTO public.exchange (exchange_id, "name", centralized, bridge, contract, blockchain, rest_api, ws_api, pairs_api, watchdog_delay, scraper_active) VALUES(gen_random_uuid(), 'Custom', true, false, '', '', '', 'wss://ws-feed.pro.coinbase.com', 'https://api.pro.coinbase.com/products', 300, true);"
+```
+
 * Deploy the manifest you created in the previous step using _kubectl_ command:
 
 ```shell
-kubectl create -f customscraper.yaml
+kubectl create -f mysource.yaml
 ```
 
 Hooray 🎉 By this moment your scraper should be running
