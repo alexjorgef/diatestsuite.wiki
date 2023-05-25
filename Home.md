@@ -4,16 +4,16 @@
 
 > Note: Minikube runs on a virtualization layer on the host. The [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option and should be seen as a requirement. For other supported drivers, please refer to [Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). You can also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced command usage.
 
-* First, [install Minikube](https://github.com/kubernetes/minikube#installation).
+1. First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
-* Next, start the development environment by running the following command to start a Minikube node:
+2. Next, start the development environment by running the following command to start a Minikube node:
 
 ```shell
 minikube start
 ```
 
-* Clone the DIA repository and change your directory to the root directory of the project.
-* Build the necessary service containers by executing the following commands:
+3. Clone the DIA repository and change your directory to the root directory of the project.
+4. Build the necessary service containers by executing the following commands:
 
 ```shell
 minikube image build -t us.icr.io/dia-registry/devops/build:latest -f build/build/Dockerfile-DiadataBuild .
@@ -22,7 +22,7 @@ minikube image build -t diadata.filtersblockservice:latest -f build/Dockerfile-f
 minikube image build -t diadata.tradesblockservice:latest -f build/Dockerfile-tradesBlockService .
 ```
 
-* Run the initialization script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
+5. Run the initialization script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
 
 ```shell
 kubectl create -f deployments/k8s-yaml/influx.yaml
