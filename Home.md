@@ -6,14 +6,14 @@
 
 * First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
-* Next, we will start the development environment by starting a Minikube's node:
+* Next, start the development environment by running the following command to start a Minikube node:
 
 ```shell
 minikube start
 ```
 
-* Clone the DIA repository and change your directory to the root directory of the project;
-* Build the necessary service's containers:
+* Clone the DIA repository and change your directory to the root directory of the project.
+* Build the necessary service containers by executing the following commands:
 
 ```shell
 minikube image build -t us.icr.io/dia-registry/devops/build:latest -f build/build/Dockerfile-DiadataBuild .
