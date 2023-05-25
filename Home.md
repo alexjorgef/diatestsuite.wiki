@@ -39,7 +39,7 @@ Now that you have the local cluster running, you are ready to start.
 
 ### Add your scraper
 
-Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
+> Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
 To scrape data from an exchange data source, called "**MySource**" for instance, the first step is to create a new file in the directory `pkg/dia/scraper/exchange-scrapers/` with the filename `MySourceScraper.go`.
 
@@ -60,6 +60,8 @@ In order to implement the interface, it is necessary to include the `ScrapePair`
 
 Also, to ensure proper error handling and cleanup, it is recommended to include a method `Error()`, which returns an error as soon as the scraper's channel closes. Additionally, `Close()` and `cleanup()` methods should be included to handle the closing and shutting down of channels.
 
+> For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
+
 Finally, in order to make the scraper visible to our system, it is necessary to add a reference to it in `Config.go` in the *dia* package:
 
 ```go
@@ -79,10 +81,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 }
 ```
 
-> For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
-
-
-Add pairs to `config/MySourceExchange.json` config:
+Finally, add pairs to `config/MySourceExchange.json` config:
 
 ```json
 {
