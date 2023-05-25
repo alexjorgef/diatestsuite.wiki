@@ -177,35 +177,35 @@ spec:
       value: "kafka.default.svc.cluster.local:9094"
 ```
 
-4. Before running the manifest, you should create a new entry on database for the new exchange:
+4. Before running the manifest, create a new entry in the database for the new exchange:
 
 ```shell
 kubectl exec -it deployment/postgres -- psql -U postgres -c "INSERT INTO exchange (exchange_id, "name", centralized, bridge, contract, blockchain, rest_api, ws_api, pairs_api, watchdog_delay, scraper_active) VALUES(gen_random_uuid(), 'MySource', true, false, '', '', '', 'wss://mysource.com', 'https://mysource.com', 300, true);"
 ```
 
-5. Deploy the manifest you created in the previous step using _kubectl_ command:
+5. Deploy the manifest using the following _kubectl_ command:
 
 ```shell
 kubectl create -f mysource.yaml
 ```
 
-Hooray 🎉 By this moment your scraper should be running
+Hooray 🎉 Your scraper should now be running.
 
 ## Accessing UIs and data endpoints
 
 ### Kubernetes Dashboard
 
-Also, you can start the Kubernetes Dashboard with the following command:
+To start the Kubernetes Dashboard, use the following command:
 
 ```shell
 minikube dashboard --url=true --port=8083
 ```
 
-After the dashboard service is ready, you can visit the web interface on your browser.
+Once the dashboard service is ready, you can visit the web interface in your browser.
 
 ### Data stores
 
-Forward data stores service's ports to localhost:
+Forward the ports of the data stores services to localhost:
 
 * PostgreSQL Database: `kubectl port-forward deployment/postgres 5432:5432`
 * Redis Cache: `kubectl port-forward deployment/redis 6379:6379`
@@ -219,7 +219,7 @@ To stop the cluster:
 minikube stop
 ```
 
-Also, the command for deleting the node's cluster:
+To delete the cluster node:
 
 ```shell
 minikube delete
