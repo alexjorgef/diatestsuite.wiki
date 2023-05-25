@@ -2,7 +2,7 @@
 
 ## Preparing a local cluster
 
-> "Note: Minikube runs on a virtualization layer on the host. The [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option and should be seen as a requirement. For other supported drivers, please refer to [Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). You can also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced command usage."
+> Note: Minikube runs on a virtualization layer on the host. The [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option and should be seen as a requirement. For other supported drivers, please refer to [Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). You can also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced command usage.
 
 * First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
@@ -22,7 +22,7 @@ minikube image build -t diadata.filtersblockservice:latest -f build/Dockerfile-f
 minikube image build -t diadata.tradesblockservice:latest -f build/Dockerfile-tradesBlockService .
 ```
 
-* Run the initialization script to set up the necessary services (the Redis cache, the Kafka streams, and the PostgreSQL and InfluxDB databases):
+* Run the initialization script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
 
 ```shell
 kubectl create -f deployments/k8s-yaml/influx.yaml
@@ -41,9 +41,10 @@ Now that you have the local cluster running, you are ready to start.
 
 > Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
-To scrape data from an exchange data source, called "**MySource**" for instance, the first step is to create a new file in the directory `pkg/dia/scraper/exchange-scrapers/` with the filename `MySourceScraper.go`.
+To scrape data from an exchange data source, called "**MySource**" for instance, follow these steps:
 
-Next, to allow us to call your scraper from our system, you should introduce a struct that implements the [APIScraper](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
+1. Create a new file in the directory `pkg/dia/scraper/exchange-scrapers/` with the filename `MySourceScraper.go`.
+2. To allow the platform to call your scraper, implement a scraper that conforms to the [APIScraper](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/APIScraper.go#L81) interface from the *scrapers* package:
 
 ```go
 type APIScraper interface {
