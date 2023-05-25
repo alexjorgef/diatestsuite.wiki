@@ -98,7 +98,7 @@ Finally, add pairs to `config/MySourceExchange.json` config:
 
 ### Steps to run the scraper locally
 
-* Modify the `build/Dockerfile-genericCollector` and the `build/Dockerfile-pairDiscoveryService` files and add these two Dockerfile lines before the [`RUN go mod tidy` step](https://github.com/diadata-org/diadata/blob/master/build/Dockerfile-genericCollector#L7):
+* Modify the `build/Dockerfile-genericCollector` and the `build/Dockerfile-pairDiscoveryService` files and add these two Dockerfile lines before the `RUN go mod tidy` step:
 
 ```dockerfile
 COPY . /diadata
