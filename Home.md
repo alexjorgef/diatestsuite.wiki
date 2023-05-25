@@ -81,94 +81,6 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 > For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
-#### Steps to run the scraper locally
-
-* Modify the `build/Dockerfile-genericCollector` file and add these two Dockerfile lines before the [`RUN go mod tidy` step](https://github.com/diadata-org/diadata/blob/master/build/Dockerfile-genericCollector#L7):
-
-```dockerfile
-COPY . /diadata
-RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
-```
-
-* Build the necessary service's containers:
-
-```shell
-minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
-minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
-```
-
-* Set up a manifest for the new exchange scraper by creating a new `customscraper.yaml` file. You can take some references from existing files, or just copy the following template:
-
-```yaml
-apiVersion: "v1"
-kind: Pod
-metadata:
-  name: "exchangescraper-customscraper"
-spec:
-  containers:
-  - name: exchangescraper-customscraper
-    image: diadata.exchangescrapercollector:latest
-    imagePullPolicy: Never
-    command: ["collector"]
-    args: ["-exchange=CustomScraper", "-mode=current", "-pairsfile=true"]
-    env:
-    - name: USE_ENV
-      value: "true"
-    - name: POSTGRES_USER
-      value: "postgres"
-    - name: POSTGRES_PASSWORD
-      value: "password"
-    - name: POSTGRES_DB
-      value: "postgres"
-    - name: POSTGRES_HOST
-      value: "postgres.default.svc.cluster.local"
-    - name: INFLUXURL
-      value: "http://influx.default.svc.cluster.local:8086"
-    - name: INFLUXUSER
-      value: "test"
-    - name: INFLUXPASSWORD
-      value: "testtest"
-    - name: REDISURL
-      value: "redis.default.svc.cluster.local:6379"
-    - name: KAFKAURL
-      value: "kafka.default.svc.cluster.local:9094"
-  initContainers:
-  - name: pairdiscovery-customscraper
-    image: diadata.pairdiscoveryservice:latest
-    imagePullPolicy: Never
-    command: ["pairDiscoveryService"]
-    args: ["-exchange=CustomScraper", "-mode=verification"]
-    env:
-    - name: USE_ENV
-      value: "true"
-    - name: POSTGRES_USER
-      value: "postgres"
-    - name: POSTGRES_PASSWORD
-      value: "password"
-    - name: POSTGRES_DB
-      value: "postgres"
-    - name: POSTGRES_HOST
-      value: "postgres.default.svc.cluster.local"
-    - name: INFLUXURL
-      value: "http://influx.default.svc.cluster.local:8086"
-    - name: INFLUXUSER
-      value: "test"
-    - name: INFLUXPASSWORD
-      value: "testtest"
-    - name: REDISURL
-      value: "redis.default.svc.cluster.local:6379"
-    - name: KAFKAURL
-      value: "kafka.default.svc.cluster.local:9094"
-```
-
-* Deploy the manifest you created in the previous step using _kubectl_ command:
-
-```shell
-kubectl create -f customscraper.yaml
-```
-
-Hooray 🎉 By this moment your scraper should be running
-
 ---
 
 Add JSON object at `config/exchanges/exchanges.json`:
@@ -279,6 +191,94 @@ func (s *ExchangeScraper) close() {}
 func (s *ExchangeScraper) error() error {}
 func (s *ExchangeScraper) setError(err error) {}
 ```
+
+#### Steps to run the scraper locally
+
+* Modify the `build/Dockerfile-genericCollector` file and add these two Dockerfile lines before the [`RUN go mod tidy` step](https://github.com/diadata-org/diadata/blob/master/build/Dockerfile-genericCollector#L7):
+
+```dockerfile
+COPY . /diadata
+RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
+```
+
+* Build the necessary service's containers:
+
+```shell
+minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
+minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
+```
+
+* Set up a manifest for the new exchange scraper by creating a new `customscraper.yaml` file. You can take some references from existing files, or just copy the following template:
+
+```yaml
+apiVersion: "v1"
+kind: Pod
+metadata:
+  name: "exchangescraper-customscraper"
+spec:
+  containers:
+  - name: exchangescraper-customscraper
+    image: diadata.exchangescrapercollector:latest
+    imagePullPolicy: Never
+    command: ["collector"]
+    args: ["-exchange=CustomScraper", "-mode=current", "-pairsfile=true"]
+    env:
+    - name: USE_ENV
+      value: "true"
+    - name: POSTGRES_USER
+      value: "postgres"
+    - name: POSTGRES_PASSWORD
+      value: "password"
+    - name: POSTGRES_DB
+      value: "postgres"
+    - name: POSTGRES_HOST
+      value: "postgres.default.svc.cluster.local"
+    - name: INFLUXURL
+      value: "http://influx.default.svc.cluster.local:8086"
+    - name: INFLUXUSER
+      value: "test"
+    - name: INFLUXPASSWORD
+      value: "testtest"
+    - name: REDISURL
+      value: "redis.default.svc.cluster.local:6379"
+    - name: KAFKAURL
+      value: "kafka.default.svc.cluster.local:9094"
+  initContainers:
+  - name: pairdiscovery-customscraper
+    image: diadata.pairdiscoveryservice:latest
+    imagePullPolicy: Never
+    command: ["pairDiscoveryService"]
+    args: ["-exchange=CustomScraper", "-mode=verification"]
+    env:
+    - name: USE_ENV
+      value: "true"
+    - name: POSTGRES_USER
+      value: "postgres"
+    - name: POSTGRES_PASSWORD
+      value: "password"
+    - name: POSTGRES_DB
+      value: "postgres"
+    - name: POSTGRES_HOST
+      value: "postgres.default.svc.cluster.local"
+    - name: INFLUXURL
+      value: "http://influx.default.svc.cluster.local:8086"
+    - name: INFLUXUSER
+      value: "test"
+    - name: INFLUXPASSWORD
+      value: "testtest"
+    - name: REDISURL
+      value: "redis.default.svc.cluster.local:6379"
+    - name: KAFKAURL
+      value: "kafka.default.svc.cluster.local:9094"
+```
+
+* Deploy the manifest you created in the previous step using _kubectl_ command:
+
+```shell
+kubectl create -f customscraper.yaml
+```
+
+Hooray 🎉 By this moment your scraper should be running
 
 ## Accessing UIs and data endpoints
 
