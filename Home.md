@@ -118,14 +118,14 @@ minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerf
 apiVersion: "v1"
 kind: Pod
 metadata:
-  name: "exchangescraper-customscraper"
+  name: "exchangescraper-mysource"
 spec:
   containers:
-  - name: exchangescraper-customscraper
+  - name: exchangescraper-mysource
     image: diadata.exchangescrapercollector:latest
     imagePullPolicy: Never
     command: ["collector"]
-    args: ["-exchange=CustomScraper", "-mode=current", "-pairsfile=true"]
+    args: ["-exchange=MySource", "-mode=current", "-pairsfile=true"]
     env:
     - name: USE_ENV
       value: "true"
@@ -148,11 +148,11 @@ spec:
     - name: KAFKAURL
       value: "kafka.default.svc.cluster.local:9094"
   initContainers:
-  - name: pairdiscovery-customscraper
+  - name: pairdiscovery-mysource
     image: diadata.pairdiscoveryservice:latest
     imagePullPolicy: Never
     command: ["pairDiscoveryService"]
-    args: ["-exchange=CustomScraper", "-mode=verification"]
+    args: ["-exchange=MySource", "-mode=verification"]
     env:
     - name: USE_ENV
       value: "true"
