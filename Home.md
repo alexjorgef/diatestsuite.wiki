@@ -4,7 +4,7 @@
 
 > "Note: Minikube runs on a virtualization layer on the host. The [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option and should be seen as a requirement. For other supported drivers, please refer to [Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). You can also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced command usage."
 
-* First, [install](https://github.com/kubernetes/minikube#installation) Minikube.
+* First, [install Minikube](https://github.com/kubernetes/minikube#installation).
 
 * Next, we will start the development environment by starting a Minikube's node:
 
