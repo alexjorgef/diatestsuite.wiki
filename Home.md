@@ -87,7 +87,7 @@ Finally, add pairs to `config/MySourceExchange.json` config:
 {
   "Coins": [
     {
-      "Exchange": "MySourceExchange",
+      "Exchange": "MySource",
       "ForeignName": "QUICK-USD",
       "Ignore": false,
       "Symbol": "QUICK"
