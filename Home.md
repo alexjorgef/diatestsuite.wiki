@@ -63,7 +63,7 @@ Also, to ensure proper error handling and cleanup, it is recommended to include 
 
 > For a better understanding of how to set up a scraper, you can refer to the [`CoinBaseScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/CoinBaseScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
-Finally, in order to make the scraper visible to our system, it is necessary to add a reference to it in `Config.go` in the *dia* package:
+3. In order to make the scraper visible to our system, it is necessary to add a reference to it in `Config.go` in the *dia* package:
 
 ```go
 const (
@@ -71,7 +71,7 @@ const (
 )
 ```
 
-And to the switch statement in `pkg/dia/scraper/exchange-scrapers/APIScraper.go` file:
+4. And to the switch statement in `pkg/dia/scraper/exchange-scrapers/APIScraper.go` file:
 
 ```go
 func NewAPIScraper(exchange string, key string, secret string) APIScraper {
@@ -82,7 +82,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 }
 ```
 
-Finally, add pairs to `config/MySourceExchange.json` config:
+5. Finally, add pairs to `config/MySourceExchange.json` config:
 
 ```json
 {
