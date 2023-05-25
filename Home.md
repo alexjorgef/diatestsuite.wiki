@@ -37,7 +37,7 @@ Now that you have the local cluster running, you are ready to start.
 
 ## How to add a new exchange scraper
 
-### Add your scraper
+### 1. Add your scraper
 
 > Before you begin writing a scraper, please check if the exchange offers integration through WebSockets. If it does, implement the scraper using the WebSocket protocol instead of a RESTful API.
 
@@ -96,7 +96,7 @@ Finally, add pairs to `config/MySourceExchange.json` config:
 }
 ```
 
-#### Steps to run the scraper locally
+### 2. Steps to run the scraper locally
 
 * Modify the `build/Dockerfile-genericCollector` file and add these two Dockerfile lines before the [`RUN go mod tidy` step](https://github.com/diadata-org/diadata/blob/master/build/Dockerfile-genericCollector#L7):
 
