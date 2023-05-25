@@ -63,7 +63,7 @@ Also, to ensure proper error handling and cleanup, it is recommended to include 
 
 > For a better understanding of how to set up a scraper, you can refer to the [`CoinBaseScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/CoinBaseScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
-3. In order to make the scraper visible to our system, it is necessary to add a reference to it in `Config.go` in the *dia* package:
+3. To make the scraper visible to the system, add a reference to it in `Config.go` in the *dia* package:
 
 ```go
 const (
@@ -71,7 +71,7 @@ const (
 )
 ```
 
-4. And to the switch statement in `pkg/dia/scraper/exchange-scrapers/APIScraper.go` file:
+4. Add a case for your scraper in the switch statement in the `pkg/dia/scraper/exchange-scrapers/APIScraper.go` file:
 
 ```go
 func NewAPIScraper(exchange string, key string, secret string) APIScraper {
@@ -82,7 +82,7 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 }
 ```
 
-5. Finally, add pairs to `config/MySourceExchange.json` config:
+5. Finally, add exchange's pairs to `config/MySourceExchange.json` config:
 
 ```json
 {
@@ -99,21 +99,21 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 ### Steps to run the scraper locally
 
-1. Modify the `build/Dockerfile-genericCollector` and the `build/Dockerfile-pairDiscoveryService` files and add these two Dockerfile lines before the `RUN go mod tidy` step:
+1. Modify the `build/Dockerfile-genericCollector` and `build/Dockerfile-pairDiscoveryService` files and add the following two lines before the `RUN go mod tidy` step:
 
 ```dockerfile
 COPY . /diadata
 RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
 ```
 
-2. Build the necessary service's containers:
+2. Build the necessary service containers by running the following commands:
 
 ```shell
 minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
 minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
 ```
 
-3. Set up a manifest for the new exchange scraper by creating a new `mysource.yaml` file. You can take some references from existing files, or just copy the following template:
+3. Create a manifest for the new exchange scraper by creating a new `mysource.yaml` file. You can refer to existing files for guidance or use the following template:
 
 ```yaml
 apiVersion: "v1"
