@@ -68,7 +68,7 @@ const (
 )
 ```
 
-And to the switch statement in `APIScraper.go` file:
+And to the switch statement in `pkg/dia/scraper/exchange-scrapers/APIScraper.go` file:
 
 ```go
 func NewAPIScraper(exchange string, key string, secret string) APIScraper {
@@ -122,17 +122,6 @@ type PairScraper interface {
 	Error() error
 	// Pair returns the pair this scraper is subscribed to
 	Pair() dia.ExchangePair
-}
-```
-
-Furthermore, in order for our system to see your scraper, add a reference to it in Config.go in the dia package, and to the switch statement in `pkg/dia/scraper/exchange-scrapers/APIScraper.go` in the scrapers package:
-
-```go
-func NewAPIScraper(exchange string, key string, secret string) APIScraper {
-	switch exchange {
-	case dia.MySourceExchange:
-		return NewMySourceScraper(key, secret, dia.MySourceExchange)
-	}
 }
 ```
 
