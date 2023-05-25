@@ -99,21 +99,21 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 ### Steps to run the scraper locally
 
-* Modify the `build/Dockerfile-genericCollector` and the `build/Dockerfile-pairDiscoveryService` files and add these two Dockerfile lines before the `RUN go mod tidy` step:
+1. Modify the `build/Dockerfile-genericCollector` and the `build/Dockerfile-pairDiscoveryService` files and add these two Dockerfile lines before the `RUN go mod tidy` step:
 
 ```dockerfile
 COPY . /diadata
 RUN go mod edit -replace github.com/diadata-org/diadata=/diadata
 ```
 
-* Build the necessary service's containers:
+2. Build the necessary service's containers:
 
 ```shell
 minikube image build -t diadata.pairdiscoveryservice:latest -f build/Dockerfile-pairDiscoveryService .
 minikube image build -t diadata.exchangescrapercollector:latest -f build/Dockerfile-genericCollector .
 ```
 
-* Set up a manifest for the new exchange scraper by creating a new `mysource.yaml` file. You can take some references from existing files, or just copy the following template:
+3. Set up a manifest for the new exchange scraper by creating a new `mysource.yaml` file. You can take some references from existing files, or just copy the following template:
 
 ```yaml
 apiVersion: "v1"
@@ -177,13 +177,13 @@ spec:
       value: "kafka.default.svc.cluster.local:9094"
 ```
 
-* Before running the manifest, you should create a new entry on database for the new exchange:
+4. Before running the manifest, you should create a new entry on database for the new exchange:
 
 ```shell
 kubectl exec -it deployment/postgres -- psql -U postgres -c "INSERT INTO exchange (exchange_id, "name", centralized, bridge, contract, blockchain, rest_api, ws_api, pairs_api, watchdog_delay, scraper_active) VALUES(gen_random_uuid(), 'MySource', true, false, '', '', '', 'wss://mysource.com', 'https://mysource.com', 300, true);"
 ```
 
-* Deploy the manifest you created in the previous step using _kubectl_ command:
+5. Deploy the manifest you created in the previous step using _kubectl_ command:
 
 ```shell
 kubectl create -f mysource.yaml
