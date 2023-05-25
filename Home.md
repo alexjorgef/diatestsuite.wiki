@@ -81,30 +81,6 @@ func NewAPIScraper(exchange string, key string, secret string) APIScraper {
 
 > For a better understanding of how to set up a scraper, you can refer to the [`KrakenScraper.go`](https://github.com/diadata-org/diadata/blob/master/pkg/dia/scraper/exchange-scrapers/KrakenScraper.go) file, as it provides an example of an existing exchange scraper and its overall structure and logic.
 
----
-
-Add JSON object at `config/exchanges/exchanges.json`:
-
-```json
-{
-  "Exchanges": [
-    {
-      "Name": "MySourceExchange",
-      "Centralized": true,
-      "Bridge": false,
-      "Contract": "",
-      "Blockchain": {
-        "Name": ""
-      },
-      "RestAPI": "",
-      "WsAPI": "",
-      "pairsAPI": "",
-      "WatchdogDelay": 1200
-    }
-    // ... and all other exchanges
-  ]
-}
-```
 
 Add pairs to `config/MySourceExchange.json` config:
 
@@ -117,23 +93,6 @@ Add pairs to `config/MySourceExchange.json` config:
       "Ignore": false,
       "Symbol": "QUICK"
     }
-    // ... and all other pairs
-  ]
-}
-```
-
-And Git verified coin tokens to `config/gitcoinverified/MySourceExchange.json` config:
-
-```json
-{
-  "Tokens": [
-    {
-      "Symbol": "WBTC",
-      "Exchange": "MySourceExchange",
-      "Blockchain": "Ethereum",
-      "Address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
-    }
-    // ... and all other pairs
   ]
 }
 ```
