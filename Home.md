@@ -207,13 +207,13 @@ Forward data stores service's ports to localhost:
 
 ## Other useful commands
 
-You can stop the cluster with:
+To stop the cluster:
 
 ```shell
 minikube stop
 ```
 
-Also, the command for deleting the node's cluster is:
+Also, the command for deleting the node's cluster:
 
 ```shell
 minikube delete
