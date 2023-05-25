@@ -97,49 +97,6 @@ Add pairs to `config/MySourceExchange.json` config:
 }
 ```
 
-Now just add a [**Go**](go.md) file to implement the scraper class at `pkg/dia/scraper/exchange-scrapers/MySourceExchangeScraper.go` with this template:
-
-```go
-type APIScraper interface {
-	io.Closer
-	// ScrapePair returns a PairScraper that continuously scrapes trades for a
-	// single pair from this APIScraper
-	ScrapePair(pair dia.Pair) (PairScraper, error) // only for centralized exchanges
-	// FetchAvailablePairs returns a list with all available trade pairs (usually
-	// fetched from an exchange's API)
-	FetchAvailablePairs() (pairs []dia.Pair, err error)
-	// Channel returns a channel that can be used to receive trades
-	Channel() chan *dia.Trade
-  // TODO
-  FillSymbolData(symbol string) (asset dia.Asset, err error)
-  // TODO
-  NormalizePair(pair dia.ExchangePair) (dia.ExchangePair, error)
-}
-type PairScraper interface {
-	io.Closer
-	// Error returns an error when the channel Channel() is closed
-	// and nil otherwise
-	Error() error
-	// Pair returns the pair this scraper is subscribed to
-	Pair() dia.ExchangePair
-}
-```
-
-Other common methods (totally optional):
-
-```go
-//  ExchangeScraper
-func (s *ExchangeScraper) mainLoop() {}
-  -> func (s *ExchangeScraper) cleanup() {}
-func (s *ExchangeScraper) ping() {}
-func (s *ExchangeScraper) subscribe(pair dia.ExchangePair) error {}
-func (s *ExchangeScraper) unsubscribe(pair dia.ExchangePair) error {}
-func (s *ExchangeScraper) isClosed() bool {}
-func (s *ExchangeScraper) close() {}
-func (s *ExchangeScraper) error() error {}
-func (s *ExchangeScraper) setError(err error) {}
-```
-
 #### Steps to run the scraper locally
 
 * Modify the `build/Dockerfile-genericCollector` file and add these two Dockerfile lines before the [`RUN go mod tidy` step](https://github.com/diadata-org/diadata/blob/master/build/Dockerfile-genericCollector#L7):
