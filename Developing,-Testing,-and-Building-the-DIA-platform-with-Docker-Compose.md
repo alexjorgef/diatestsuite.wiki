@@ -1,0 +1,31 @@
+(
+  cd deployments/local/exchange-scraper
+  docker compose -f docker-compose.yml up --build --force-recreate -d
+)
+
+export USE_ENV=true
+export INFLUXURL=http://localhost:8086
+export INFLUXUSER=test
+export INFLUXPASSWORD=testtest
+export POSTGRES_USER=postgres
+export POSTGRES_PASSWORD=password
+export POSTGRES_HOST=localhost
+export POSTGRES_DB=postgres
+export REDISURL=localhost:6379
+
+export DIA_CONFIG_DIR=./config
+export ETHEREUM_URI_REST=https://rpc.ankr.com/eth
+export ETHEREUM_URI_WS=wss://eth-mainnet.g.alchemy.com/v2/7X9hL_lpF-Utavuv1aT49SWkWu9oYZTq
+
+go run ./cmd/services/blockchainservice/main.go
+
+go run ./cmd/services/pairDiscoveryService/main.go -exchange=Kraken -mode=verification
+go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Kraken -mode=storeTrades
+
+go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=eth_assets -caching=true
+go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=non_eth_assets -caching=true
+go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=fiat_assets -caching=true
+
+go run ./cmd/assetCollectionService/main.go -source=Curvefi -caching=true
+go run ./cmd/liquidityScraper/main.go -exchange=Curvefi
+go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Curvefi -mode=storeTrades
