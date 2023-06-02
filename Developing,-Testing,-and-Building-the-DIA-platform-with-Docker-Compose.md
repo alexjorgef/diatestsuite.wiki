@@ -1,3 +1,4 @@
+```shell
 (
   cd deployments/local/exchange-scraper
   docker compose -f docker-compose.yml up --build --force-recreate -d
@@ -29,3 +30,4 @@ go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=fiat_asse
 go run ./cmd/assetCollectionService/main.go -source=Curvefi -caching=true
 go run ./cmd/liquidityScraper/main.go -exchange=Curvefi
 go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Curvefi -mode=storeTrades
+```
