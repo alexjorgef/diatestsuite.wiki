@@ -1,3 +1,5 @@
+# Developing, Testing, and Building the DIA platform with Docker Compose
+
 ```shell
 (
   cd deployments/local/exchange-scraper
