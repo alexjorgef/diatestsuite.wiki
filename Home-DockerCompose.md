@@ -27,13 +27,12 @@ go mod edit -replace "github.com/diadata-org/diadata=$(pwd)" cmd/exchange-scrape
 
 ## Scrapers
 
-### CEX
+### CEX (Kraken as example)
 
 Prepare:
 
 ```shell
 go run ./cmd/services/blockchainservice/main.go
-
 go run ./cmd/services/pairDiscoveryService/main.go -exchange=Kraken -mode=verification
 ```
 
@@ -43,7 +42,7 @@ Run:
 go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Kraken -mode=storeTrades
 ```
 
-### DEX
+### DEX (Curvefi as example)
 
 Prepare:
 
@@ -51,7 +50,6 @@ Prepare:
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=eth_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=non_eth_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=fiat_assets -caching=true
-
 go run ./cmd/assetCollectionService/main.go -source=Curvefi -caching=true
 go run ./cmd/liquidityScraper/main.go -exchange=Curvefi
 ```
