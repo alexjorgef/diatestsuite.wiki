@@ -71,3 +71,19 @@ Run the scraper:
 ```shell
 go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Curvefi -mode=storeTrades
 ```
+
+## Clean
+
+unset USE_ENV
+unset INFLUXURL
+unset INFLUXUSER
+unset INFLUXPASSWORD
+unset POSTGRES_USER
+unset POSTGRES_PASSWORD
+unset POSTGRES_HOST
+unset POSTGRES_DB
+unset REDISURL
+unset DIA_CONFIG_DIR
+
+unset ETHEREUM_URI_REST
+unset ETHEREUM_URI_WS
