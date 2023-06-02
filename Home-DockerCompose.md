@@ -34,11 +34,14 @@ go mod edit -replace "github.com/diadata-org/diadata=$(pwd)" cmd/exchange-scrape
 Prepare:
 
 ```shell
+# Initialize the exchange and blockchain metadata
 go run ./cmd/services/blockchainservice/main.go
+
+# Prepare pairs metadata
 go run ./cmd/services/pairDiscoveryService/main.go -exchange=Kraken -mode=verification
 ```
 
-Run:
+Run the scraper:
 
 ```shell
 go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Kraken -mode=storeTrades
@@ -49,16 +52,21 @@ go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Kraken -mode=sto
 Prepare:
 
 ```shell
+# Set needed RPC variables
 export ETHEREUM_URI_REST=https://rpc.ankr.com/eth
 export ETHEREUM_URI_WS=wss://eth-mainnet.g.alchemy.com/v2/7X9hL_lpF-Utavuv1aT49SWkWu9oYZTq
+
+# Prepare the assets metadata
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=eth_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=non_eth_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=fiat_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=Curvefi -caching=true
+
+# Prepare and populate pools
 go run ./cmd/liquidityScraper/main.go -exchange=Curvefi
 ```
 
-Run:
+Run the scraper:
 
 ```shell
 go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Curvefi -mode=storeTrades
