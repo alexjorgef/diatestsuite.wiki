@@ -74,6 +74,7 @@ go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Curvefi -mode=st
 
 ## Clean
 
+```shell
 unset USE_ENV
 unset INFLUXURL
 unset INFLUXUSER
@@ -87,3 +88,4 @@ unset DIA_CONFIG_DIR
 
 unset ETHEREUM_URI_REST
 unset ETHEREUM_URI_WS
+```
