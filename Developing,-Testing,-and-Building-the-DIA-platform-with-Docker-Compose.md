@@ -18,6 +18,8 @@ export DIA_CONFIG_DIR=./config
 export ETHEREUM_URI_REST=https://rpc.ankr.com/eth
 export ETHEREUM_URI_WS=wss://eth-mainnet.g.alchemy.com/v2/7X9hL_lpF-Utavuv1aT49SWkWu9oYZTq
 
+go mod edit -replace "github.com/diadata-org/diadata=$(pwd)" cmd/exchange-scrapers/collector/go.mod
+
 go run ./cmd/services/blockchainservice/main.go
 
 go run ./cmd/services/pairDiscoveryService/main.go -exchange=Kraken -mode=verification
