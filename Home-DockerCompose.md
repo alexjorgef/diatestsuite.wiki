@@ -3,11 +3,13 @@
 ## Prepare
 
 ```shell
+# Start data store services
 (
   cd deployments/local/exchange-scraper
   docker compose -f docker-compose.yml up --build --force-recreate -d
 )
 
+# Define env variables needed
 export USE_ENV=true
 export INFLUXURL=http://localhost:8086
 export INFLUXUSER=test
@@ -18,10 +20,10 @@ export POSTGRES_HOST=localhost
 export POSTGRES_DB=postgres
 export REDISURL=localhost:6379
 
+# Set config directory
 export DIA_CONFIG_DIR=./config
-export ETHEREUM_URI_REST=https://rpc.ankr.com/eth
-export ETHEREUM_URI_WS=wss://eth-mainnet.g.alchemy.com/v2/7X9hL_lpF-Utavuv1aT49SWkWu9oYZTq
 
+# Set local directory as Go dependency
 go mod edit -replace "github.com/diadata-org/diadata=$(pwd)" cmd/exchange-scrapers/collector/go.mod
 ```
 
@@ -47,6 +49,8 @@ go run ./cmd/exchange-scrapers/collector/collector.go -exchange=Kraken -mode=sto
 Prepare:
 
 ```shell
+export ETHEREUM_URI_REST=https://rpc.ankr.com/eth
+export ETHEREUM_URI_WS=wss://eth-mainnet.g.alchemy.com/v2/7X9hL_lpF-Utavuv1aT49SWkWu9oYZTq
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=eth_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=non_eth_assets -caching=true
 go run ./cmd/assetCollectionService/main.go -source=assetlists -secret=fiat_assets -caching=true
