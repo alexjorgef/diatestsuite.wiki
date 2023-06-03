@@ -91,6 +91,8 @@ unset ETHEREUM_URI_WS
 
 ## Advanced Usage
 
+### Access services between Docker Composes
+
 On prepare step if you want to connect services between other Compose files, create a `deployments/local/exchange-scraper/docker-compose.override.yml` file:
 
 ```yaml
