@@ -131,3 +131,5 @@ services:
     networks:
       - exchange-scraper_dia-bridge
 ```
+
+Now in Docker context, `service-x` can resolve the `http://influxdb:8086` hostname
