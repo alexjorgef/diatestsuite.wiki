@@ -100,6 +100,7 @@ services:
   influxdb:
     networks:
       - dia-bridge
+
 networks:
   dia-bridge:
     driver: bridge
