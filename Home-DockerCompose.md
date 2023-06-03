@@ -88,3 +88,45 @@ unset DIA_CONFIG_DIR
 unset ETHEREUM_URI_REST
 unset ETHEREUM_URI_WS
 ```
+
+## Advanced Usage
+
+On prepare step if you want to connect services between other Compose files, create a `deployments/local/exchange-scraper/docker-compose.override.yml` file:
+
+```yaml
+version: "3.3"
+
+services:
+  influxdb:
+    networks:
+      - dia-bridge
+networks:
+  dia-bridge:
+    driver: bridge
+```
+
+And instead of run the services using this command:
+
+```shell
+# Start data store services
+(
+  cd deployments/local/exchange-scraper
+  docker compose -f docker-compose.yml -f docker-compose.override.yml up --build --force-recreate -d
+)
+```
+
+Now in other Compose file just use like this:
+
+```yaml
+version: "3"
+
+networks:
+  exchange-scraper_dia-bridge:
+    external: true
+
+services:
+  service-x:
+    image: service-x-image
+    networks:
+      - exchange-scraper_dia-bridge
+```
