@@ -1,0 +1,1 @@
+Just open workspace file with VSCode at [.testenv.code-workspace](https://github.com/alexjorgef/diatestsuite/blob/main/.testenv.code-workspace) file
