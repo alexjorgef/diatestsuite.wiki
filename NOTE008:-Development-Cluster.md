@@ -22,8 +22,15 @@ Additional
   * Loki
   * Influx
 
----
+Development Special
 
-Being tested:
+* Ping jobs
+* Prepare job (when install does not depend on external image)
 
-* DIA Helm chart
+Helms:
+
+* DIA Helm chart (WIP): DIA platform
+* Grafana (WIP): Dashboard for monitoring
+* Loki (WIP): Logging the services
+* [Jaeger Tracing](https://www.jaegertracing.io/) (WIP): Tracing system for services
+* kube-prometheus (WIP): Monitoring Minikube cluster
