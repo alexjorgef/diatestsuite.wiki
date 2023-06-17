@@ -1,0 +1,21 @@
+Implement `LiquidityScraper` interface at `pkg/dia/scraper/liquidity-scrapers/ScraperInterface.go` file
+
+```go
+type LiquidityScraper interface {
+	Pool() chan dia.Pool
+	Done() chan bool
+}
+```
+
+1. Add a scraper implementation, `MyLiquidityScraper.go` file to `pkg/dia/scraper/liquidity-scrapers/` folder implement the functions:
+
+```go
+func (scraper *MyLiquidityScraper) Pool() chan dia.Pool {}
+func (scraper *MyLiquidityScraper) Done() chan bool {}
+```
+
+1. Add a constructor for the scraper:
+
+```go
+func NewMyLiquidityScraper(exchange dia.Exchange) *MyLiquidityScraper {}
+```
