@@ -27,10 +27,11 @@ Development Special
 * Ping jobs
 * Prepare job (when install does not depend on external image)
 
-Helms:
+Helms being tested (WIP):
 
-* DIA Helm chart (WIP): DIA platform
-* Grafana (WIP): Dashboard for monitoring
-* Loki (WIP): Logging the services
-* [Jaeger Tracing](https://www.jaegertracing.io/) (WIP): Tracing system for services
-* kube-prometheus (WIP): Monitoring Minikube cluster
+* DIA Helm chart: DIA platform
+* Influx: Timeseries db
+* Grafana: Dashboard for monitoring
+* Loki: Logging the services
+* [Jaeger Tracing](https://www.jaegertracing.io/): Tracing system for services
+* kube-prometheus: Monitoring Minikube cluster
