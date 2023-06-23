@@ -6,7 +6,7 @@ CEX
 
 ```sh
 collector -exchange=NewExchangeName -mode=current -pairsfile=true
-pairDiscoveryService -exchange=NewExchangeName -mode=verification
+pairDiscoveryService -exchange=ExchangeName -mode=verification
 ```
 
 DEX
