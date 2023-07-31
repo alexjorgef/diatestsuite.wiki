@@ -29,7 +29,9 @@
 * Ping jobs
 * Prepare job (when install does not depend on external image)
 
-### Helms being tested (WIP)
+---
+
+## Helms being tested (WIP)
 
 * DIA Helm chart: DIA platform
 * Influx: Timeseries db
