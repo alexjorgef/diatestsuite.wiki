@@ -18,16 +18,16 @@
 * Liquidity
 * Collector
 
+### Development Specific
+
+* Ping jobs
+* Prepare job (when install does not depend on external image)
+
 ### Additional
 
 * Grafana
   * Loki
   * Influx
-
-### Development Special
-
-* Ping jobs
-* Prepare job (when install does not depend on external image)
 
 ---
 
