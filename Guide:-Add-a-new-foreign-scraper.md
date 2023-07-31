@@ -1,3 +1,5 @@
+## Add a new foreign scraper
+
 Implement `ForeignScrapperer` interface at `pkg/dia/scraper/foreign-scrapers/Scrapper.go` file
 
 ```go
