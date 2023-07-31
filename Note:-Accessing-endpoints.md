@@ -18,7 +18,7 @@ Forward the ports of the data stores services to localhost:
 * Redis Cache: `kubectl port-forward deployment/redis 6379:6379`
 * InfluxDB Database: `kubectl port-forward deployment/influx 8086:8086`
 
-Other routes available after forward:
+### Other routes available after forward:
 
 * REST Server: port 8081
 * GraphQL: port 1111, and [Web UI](http://localhost:1111/)
