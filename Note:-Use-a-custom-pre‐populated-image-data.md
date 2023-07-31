@@ -1,4 +1,4 @@
-## Use a specific pre-populated image data
+## Use a custom pre-populated image data
 
 A `.testenv.local` file at root folder is required to pull private images from Docker:
 
