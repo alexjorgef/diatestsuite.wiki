@@ -35,26 +35,6 @@ kubectl create -f deployments/k8s-yaml/filtersblockservice.yaml
 
 Now that you have the local cluster running, you are ready to start.
 
-## Accessing UIs and data endpoints
-
-### Kubernetes Dashboard
-
-To start the Kubernetes Dashboard, use the following command:
-
-```shell
-minikube dashboard --url=true --port=8083
-```
-
-Once the dashboard service is ready, you can visit the web interface in your browser.
-
-### Data stores
-
-Forward the ports of the data stores services to localhost:
-
-* PostgreSQL Database: `kubectl port-forward deployment/postgres 5432:5432`
-* Redis Cache: `kubectl port-forward deployment/redis 6379:6379`
-* InfluxDB Database: `kubectl port-forward deployment/influx 8086:8086`
-
 ## Other useful commands
 
 To stop the cluster:
