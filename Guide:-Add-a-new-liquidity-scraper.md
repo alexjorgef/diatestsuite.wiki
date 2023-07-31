@@ -1,3 +1,5 @@
+## Add a new liquidity scraper
+
 Implement `LiquidityScraper` interface at `pkg/dia/scraper/liquidity-scrapers/ScraperInterface.go` file
 
 ```go
