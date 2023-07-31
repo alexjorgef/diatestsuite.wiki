@@ -1,33 +1,35 @@
-Data:
+## Cluster Stack
+
+### Data
 
 * Influx
 * PostgreSQL
 * Redis
 * Kafka
 
-Services
+### Services
 
 * Filterblock
 * Tradesblock
 
-Scrapers
+### Scrapers
 
 * Foreign
 * Liquidity
 * Collector
 
-Additional
+### Additional
 
 * Grafana
   * Loki
   * Influx
 
-Development Special
+### Development Special
 
 * Ping jobs
 * Prepare job (when install does not depend on external image)
 
-Helms being tested (WIP):
+### Helms being tested (WIP)
 
 * DIA Helm chart: DIA platform
 * Influx: Timeseries db
