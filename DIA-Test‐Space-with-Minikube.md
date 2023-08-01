@@ -23,7 +23,7 @@ cd diadata
 2. Next, start the development environment by running the following command to start a Minikube node:
 
 ```shell
-./testenv.sh
+./testenv.sh start
 ```
 
 3. Clone the DIA repository and change your directory to the root directory of the project.
