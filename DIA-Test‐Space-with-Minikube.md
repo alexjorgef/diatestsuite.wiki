@@ -32,7 +32,7 @@ cd diadata
 ./testenv.sh build
 ```
 
-5. Run the installation script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
+4. Run the installation script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
 
 ```shell
 ./testenv.sh install
