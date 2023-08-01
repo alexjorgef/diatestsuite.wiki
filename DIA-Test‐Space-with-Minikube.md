@@ -2,15 +2,10 @@
 
 ## Preparing the local files
 
-1. Clone the DIA repository:
+1. Clone repo and change directory:
 
 ```shell
 git clone git@github.com:diadata-org/diadata.git
-```
-
-2. Change directory:
-
-```shell
 cd diadata
 ```
 
