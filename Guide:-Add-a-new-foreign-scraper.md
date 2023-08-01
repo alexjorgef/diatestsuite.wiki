@@ -31,3 +31,11 @@ switch *scraperType {
 		sc = scrapers.NewMyForeignScraper(ds)
 }
 ```
+
+---
+
+## Foreign Command
+
+```sh
+go mod tidy -go=1.16 && go mod tidy -go=1.17 && go install && foreignscraper -foreignType=ForeignType
+```
