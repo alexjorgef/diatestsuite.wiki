@@ -1,5 +1,19 @@
 # Developing, Testing, and Building the DIA platform with Minikube
 
+## Preparing the local files
+
+1. Clone the DIA repository:
+
+```shell
+git clone git@github.com:diadata-org/diadata.git
+```
+
+2. Change directory:
+
+```shell
+cd diadata
+```
+
 ## Preparing a local cluster
 
 > Note: Minikube runs on a virtualization layer on the host. The [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option and should be seen as a requirement. For other supported drivers, please refer to [Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). You can also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced command usage.
