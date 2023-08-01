@@ -45,11 +45,11 @@ Now that you have the local cluster running, you are ready to start.
 To stop the cluster:
 
 ```shell
-minikube stop
+./testenv.sh stop
 ```
 
 To delete the cluster node:
 
 ```shell
-minikube delete
+./testenv.sh delete
 ```
