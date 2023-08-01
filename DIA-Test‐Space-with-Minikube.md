@@ -18,12 +18,12 @@ cd diadata
 
 > Note: Minikube runs on a virtualization layer on the host. The [docker](https://minikube.sigs.k8s.io/docs/drivers/docker/) driver is usually the recommended and default option and should be seen as a requirement. For other supported drivers, please refer to [Minikube's official documentation](https://minikube.sigs.k8s.io/docs/drivers/). You can also check [Minikube's handbook](https://minikube.sigs.k8s.io/docs/handbook/) for advanced command usage.
 
-1. First, [install Minikube](https://github.com/kubernetes/minikube#installation).
+1. First, install dependencies: [Minikube](https://github.com/kubernetes/minikube#installation) and [Docker](https://www.docker.com/).
 
 2. Next, start the development environment by running the following command to start a Minikube node:
 
 ```shell
-minikube start
+./testenv.sh
 ```
 
 3. Clone the DIA repository and change your directory to the root directory of the project.
