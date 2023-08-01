@@ -26,25 +26,16 @@ cd diadata
 ./testenv.sh start
 ```
 
-3. Clone the DIA repository and change your directory to the root directory of the project.
-4. Build the necessary service containers by executing the following commands:
+3. Build the necessary service containers by executing the following commands:
 
 ```shell
-minikube image build -t us.icr.io/dia-registry/devops/build:latest -f build/build/Dockerfile-DiadataBuild .
-minikube image build -t us.icr.io/dia-registry/devops/build-117:latest -f build/build/Dockerfile-DiadataBuild-117 .
-minikube image build -t diadata.filtersblockservice:latest -f build/Dockerfile-filtersBlockService .
-minikube image build -t diadata.tradesblockservice:latest -f build/Dockerfile-tradesBlockService .
+./testenv.sh build
 ```
 
-5. Run the initialization script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
+5. Run the installation script to set up the necessary services (Redis cache, Kafka streams, PostgreSQL, and InfluxDB databases) by executing the following commands:
 
 ```shell
-kubectl create -f deployments/k8s-yaml/influx.yaml
-kubectl create -f deployments/k8s-yaml/redis.yaml
-kubectl create -f deployments/k8s-yaml/postgres.yaml
-kubectl create -f deployments/k8s-yaml/kafka.yaml
-kubectl create -f deployments/k8s-yaml/tradesblockservice.yaml
-kubectl create -f deployments/k8s-yaml/filtersblockservice.yaml
+./testenv.sh install
 ```
 
 Now that you have the local cluster running, you are ready to start.
