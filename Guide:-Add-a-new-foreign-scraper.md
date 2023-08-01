@@ -36,6 +36,14 @@ switch *scraperType {
 
 ## Foreign Command
 
-```sh
+```shell
 go mod tidy -go=1.16 && go mod tidy -go=1.17 && go install && foreignscraper -foreignType=ForeignType
+```
+
+---
+
+## Foreign Test
+
+```shell
+go mod tidy -go=1.16 && go mod tidy -go=1.17 && go install && foreignscraper -foreignType=FOREIGN_TYPE
 ```
