@@ -21,3 +21,11 @@ func (scraper *MyLiquidityScraper) Done() chan bool {}
 ```go
 func NewMyLiquidityScraper(exchange dia.Exchange) *MyLiquidityScraper {}
 ```
+
+---
+
+## Liquidity Command
+
+```sh
+go mod tidy -go=1.16 && go mod tidy -go=1.17 && go install && liquidityScraper -exchange=ExchangeName
+```
